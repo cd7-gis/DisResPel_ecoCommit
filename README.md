@@ -28,7 +28,7 @@ Asistente para que hogares y familias de Bogotá, Soacha y Chía dispongan corre
 
 **Fuentes.** Concejo de Bogotá (2025), Secretaría Distrital de Ambiente, UAESP (relleno Doña Juana), Unsplash (imágenes) y Esri World Imagery (mapa base). Las empresas de recepción y los factores de impacto son **datos de prototipo**: los 16 puntos están marcados como «Dato ficticio» y deben verificarse antes de cualquier uso real.
 
-**MCP adicional utilizado.** think4ever / ThinkTogether, usado para el concepto, la base de datos MySQL, el servicio de la app y el despliegue del prototipo.
+**MCP adicional utilizado.** think4ever / ThinkTogether (este espacio de trabajo) para el concepto, la base de datos MySQL, el servicio de la app y el despliegue; GitHub para el control de versiones y la publicación del código (https://github.com/cd7-gis); y Codex como apoyo para redactar el prompt de la interfaz.
 
 ## Stack
 
