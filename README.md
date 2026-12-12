@@ -1,4 +1,4 @@
-# DisRespel Bogotá Región
+nde se uso # DisRespel Bogotá Región
 
 Asistente para que hogares y familias de Bogotá, Soacha y Chía dispongan correctamente sus residuos peligrosos y midan su impacto ambiental.
 
@@ -19,6 +19,20 @@ Asistente para que hogares y familias de Bogotá, Soacha y Chía dispongan corre
 **Beneficio.** En menos de un minuto la persona sabe cómo preparar su residuo, dónde llevarlo y cuánta agua y CO₂ evita al hacerlo.
 
 **Solución.** Una SPA donde la persona elige su ciudad y entre 6 tipos de residuo: aceite de cocina, pilas, medicamentos, bombillas, químicos y pinturas. La app muestra una guía de preparación y los puntos de recepción en un mapa Leaflet con imágenes Esri. Con el botón «Ya lo llevé» se registra la entrega, y el panel «Mi impacto» acumula el agua y el CO₂ evitados. Funciona en modo invitado, en español e inglés y con opciones de accesibilidad.
+
+### Contexto ampliado: el problema y la oportunidad
+
+**El problema real: la cara oculta de la basura doméstica.** En Bogotá y los municipios de la sabana (Soacha, Chía), la gestión de residuos se enfoca en lo visible: bolsas de basura y reciclaje tradicional. Sin embargo, existe una categoría invisible pero altamente tóxica: **los residuos peligrosos de origen doméstico** (aceites usados, pilas, medicamentos vencidos, bombillas, químicos y pinturas).
+
+La mayoría de las familias no sabe cómo preparar estos residuos y, ante la falta de información clara, terminan arrojándolos a la basura común o al desagüe. Esto genera un impacto devastador: la contaminación de los páramos que nos surten de agua, el envenenamiento de nuestros humedales y una presión innecesaria sobre el relleno sanitario Doña Juana. El problema no es la falta de voluntad de la gente, sino la **falta de un puente de información inmediato**.
+
+**La oportunidad: un ecosistema para empresas y empleos verdes.** DisRespel no es solo una guía ciudadana: su visión es ser un **directorio vivo y conector entre la ciudadanía y el sector empresarial**. En este prototipo los puntos de recepción son datos ficticios; en una versión real los publicarían gestores verificados.
+
+1. **Visibilidad para gestores de residuos.** Muchas empresas, fundaciones y emprendimientos locales dedicados al acopio y tratamiento de residuos peligrosos operan en el anonimato. La app les ofrece una vitrina digital para mostrar sus servicios, horarios y puntos de recolección a miles de ciudadanos que buscan exactamente lo que ellos ofrecen.
+2. **Impulso al empleo verde.** Al facilitar que los hogares lleven correctamente estos materiales, aumenta el volumen de residuos recuperables. Esto dinamiza la cadena de valor de la economía circular y fomenta la creación de empleos técnicos en plantas de tratamiento y logística.
+3. **Trazabilidad y confianza.** Las personas dejan de regalar sus residuos a terceros no autorizados y conectan con empresas formales, mientras estas obtienen un flujo constante de materiales limpios y correctamente preparados.
+
+**El beneficio para el ciudadano.** Para las familias, la app reduce la fricción a cero. Saben exactamente qué hacer con su residuo, dónde llevarlo en su localidad o municipio y en qué horario. Además, al acumular su «Impacto ambiental» en la app, el ciudadano empodera su acción individual y comprueba, con estimaciones con fuente citada (litros de agua protegidos, kg de CO₂ evitados), que su esfuerzo en casa ayuda directamente a los ecosistemas de la región.
 
 **Uso de IA.**
 
@@ -117,6 +131,35 @@ La app se desarrolló con Codex, que ayudó a redactar el prompt, y se ejecutó 
 
 Si falta alguna, el servidor no arranca y muestra el nombre de la variable que falta.
 
+## Descarga del proyecto
+
+El código es público en https://github.com/cd7-gis/DisResPel_ecoCommit. Hay tres formas de obtenerlo:
+
+1. **Con Git:**
+
+       git clone https://github.com/cd7-gis/DisResPel_ecoCommit.git
+       cd DisResPel_ecoCommit
+
+2. **Como ZIP:** en GitHub, botón **Code → Download ZIP**, o con el enlace directo https://github.com/cd7-gis/DisResPel_ecoCommit/archive/refs/heads/main.zip. Después descomprime el archivo y entra en la carpeta.
+
+3. **Desde T4E (Think4ever / ThinkTogether):** el código vive en la rama `main` del repositorio y se publica con **Version Control → Commit**.
+
+> Nota: `.env` y `node_modules` no vienen en la descarga. Crea `.env` a partir de `.env.example` y ejecuta `npm install` antes de arrancar.
+
+## Uso de las herramientas
+
+### T4E (Think4ever) y GitHub
+
+El proyecto se diseñó y desarrolló en T4E (Think4ever / ThinkTogether). En el modo Design se definieron el concepto, los requisitos y los documentos, y en el modo DEV se escribió el código. Los cambios se publican desde **Version Control → Commit Changes** a la rama `main` del repositorio público https://github.com/cd7-gis/DisResPel_ecoCommit.
+
+![Commit desde T4E a GitHub](docs/capturas/herramientas-t4e-github.png)
+
+### Codex
+
+Se usó Codex como asistente para redactar este README y para generar el guion de presentación del pitch, con una duración aproximada de 1:45 a 1:55.
+
+![README y guion de presentación con Codex](docs/capturas/herramientas-codex-guion.png)
+
 ## Ejecución local
 
 1. Crear la base de datos y aplicar el esquema:
@@ -137,7 +180,7 @@ Requisitos: Node.js 20.6 o superior (para `--env-file`) y MySQL 8 con el cliente
 
 1. Coloca el código en la carpeta del proyecto:
 
-       git clone URL_DEL_REPOSITORIO C:\programacion\ecoCommit
+       git clone https://github.com/cd7-gis/DisResPel_ecoCommit.git C:\programacion\ecoCommit
        cd C:\programacion\ecoCommit
 
 2. Crea la base de datos:
@@ -208,3 +251,29 @@ La siembra es idempotente: actualiza los registros existentes y no los duplica.
 | GET | api/impacto | No |
 | POST | api/registros  `{ "items": [{ "residuo": "pilas", "cantidad": 2 }] }` | Bearer |
 | GET | api/registros/resumen | Bearer |
+
+## Oportunidades de mejora
+
+**Datos y confianza**
+
+- Reemplazar los 16 puntos ficticios por gestores de residuos verificados.
+- Buscar fuentes para los factores de medicamentos, químicos y pinturas, y para todos los valores de CO₂.
+- Conectar con datos abiertos oficiales en lugar de cargar los CSV a mano.
+
+**Producto**
+
+- Un portal para que los gestores registren y actualicen sus puntos y horarios.
+- Ordenar los puntos por cercanía usando la geolocalización del usuario.
+- Validar la entrega con un código QR en el punto de recepción (hoy el propio usuario la registra).
+- Añadir más municipios de la sabana y más residuos, como RAEE y llantas.
+- Recordatorios de jornadas de recolección.
+- Compartir el impacto acumulado en redes sociales.
+
+**Técnicas**
+
+- Tests automatizados y CI con GitHub Actions.
+- Límite de intentos en el login y el registro.
+- Un script de migración (hoy el esquema se aplica a mano).
+- PWA con uso sin conexión.
+- Auditoría de accesibilidad WCAG.
+- Docker Compose para levantar la app y MySQL con un solo comando.
