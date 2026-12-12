@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-12T18:12:45.939Z",
+  "evidenceHash": "b0c6ba66516c7b1ef638def2faa09dd1c0564469",
+  "formFactor": "web",
+  "technologies": [
+    {
+      "id": "html",
+      "files": 1
+    }
+  ],
+  "totals": {
+    "files": 39,
+    "uiFiles": 1,
+    "styleFiles": 1,
+    "stringFiles": 0,
+    "navFiles": 3
+  },
+  "shell": {
+    "sourceFiles": [
+      "public/index.html",
+      "public/css/styles.css",
+      "server.js"
+    ],
+    "navType": "navbar-top",
+    "brand": "DisRespel Bogotá Región",
+    "items": [
+      {
+        "label": "{i18n: nav.residuos}",
+        "navigateTo": null,
+        "icon": "fa-recycle"
+      },
+      {
+        "label": "{i18n: nav.resultados}",
+        "navigateTo": null,
+        "icon": "fa-map-location-dot"
+      },
+      {
+        "label": "{i18n: nav.confirmacion}",
+        "navigateTo": null,
+        "icon": "fa-circle-check"
+      },
+      {
+        "label": "{i18n: nav.impacto}",
+        "navigateTo": null,
+        "icon": "fa-chart-simple"
+      }
+    ],
+    "notes": "Single-page app. Express serves public/index.html for every non-API GET path. A hash router (js/router.js) renders the views inicio, residuos, resultados, confirmacion and impacto into <main id='app'>. Their view code (js/views/*.js) is not part of this call, so none of those screens is described here. Sticky top bar, background var(--topbar-bg) rgba(255,255,255,0.88) in the light theme. Brand: leaf icon, 'DisRespel' with 'Bogotá Región' below it, links to #/inicio. Nav link labels come from i18n keys and are hidden on narrow screens (≤720px), leaving icons only. Right-hand tools: ES/EN langua",
+    "name": "Main menu"
+  },
+  "shells": [
+    {
+      "sourceFiles": [
+        "public/index.html",
+        "public/css/styles.css",
+        "server.js"
+      ],
+      "navType": "navbar-top",
+      "brand": "DisRespel Bogotá Región",
+      "items": [
+        {
+          "label": "{i18n: nav.residuos}",
+          "navigateTo": null,
+          "icon": "fa-recycle"
+        },
+        {
+          "label": "{i18n: nav.resultados}",
+          "navigateTo": null,
+          "icon": "fa-map-location-dot"
+        },
+        {
+          "label": "{i18n: nav.confirmacion}",
+          "navigateTo": null,
+          "icon": "fa-circle-check"
+        },
+        {
+          "label": "{i18n: nav.impacto}",
+          "navigateTo": null,
+          "icon": "fa-chart-simple"
+        }
+      ],
+      "notes": "Single-page app. Express serves public/index.html for every non-API GET path. A hash router (js/router.js) renders the views inicio, residuos, resultados, confirmacion and impacto into <main id='app'>. Their view code (js/views/*.js) is not part of this call, so none of those screens is described here. Sticky top bar, background var(--topbar-bg) rgba(255,255,255,0.88) in the light theme. Brand: leaf icon, 'DisRespel' with 'Bogotá Región' below it, links to #/inicio. Nav link labels come from i18n keys and are hidden on narrow screens (≤720px), leaving icons only. Right-hand tools: ES/EN langua",
+      "name": "Main menu"
+    }
+  ],
+  "shellFiles": [],
+  "styleFiles": [
+    "public/css/styles.css"
+  ],
+  "screens": [],
+  "pictures": [],
+  "skipped": [],
+  "stats": {
+    "candidates": 1,
+    "screens": 0,
+    "aiCalls": 1,
+    "failedCalls": 0
+  }
+}

@@ -1,0 +1,153 @@
+# DisRespel Bogotá Región
+
+Asistente para que hogares y familias de Bogotá, Soacha y Chía dispongan correctamente sus residuos peligrosos y midan su impacto ambiental.
+
+> Prototipo de hackatón. No es un canal oficial de la Alcaldía de Bogotá ni de ninguna entidad pública. Verifica la información en la fuente oficial.
+
+## Equipo ecoCommit
+
+| Integrante | Correo | GitHub |
+|---|---|---|
+| Cristian David Cañas Ospina | pinacris002@gmail.com | https://github.com/cd7-gis |
+
+## Descripción breve
+
+**Problema.** Los hogares no saben qué residuos de casa son peligrosos ni cómo prepararlos para entregarlos. Los puntos de recepción están dispersos y son poco conocidos. Por eso muchos residuos terminan en el relleno Doña Juana o en el desagüe.
+
+**Usuario.** Hogares y familias de Bogotá, Soacha y Chía. Esto incluye a personas con baja visión y a visitantes que prefieren usar la app en inglés.
+
+**Beneficio.** En menos de un minuto la persona sabe cómo preparar su residuo, dónde llevarlo y cuánta agua y CO₂ evita al hacerlo.
+
+**Solución.** Una SPA donde la persona elige su ciudad y entre 6 tipos de residuo: aceite de cocina, pilas, medicamentos, bombillas, químicos y pinturas. La app muestra una guía de preparación y los puntos de recepción en un mapa Leaflet con imágenes Esri. Con el botón «Ya lo llevé» se registra la entrega, y el panel «Mi impacto» acumula el agua y el CO₂ evitados. Funciona en modo invitado, en español e inglés y con opciones de accesibilidad.
+
+**Uso de IA.**
+
+- **Codex:** se usó para redactar el prompt de la interfaz. Un prompt más claro y preciso redujo los errores y aprovechó mejor los tokens limitados de la hackatón.
+- **Think (asistente de IA de ThinkTogether):** generó el blueprint, el esquema MySQL, el backend Express y el frontend a partir de ese prompt.
+- El equipo revisó y validó todo el resultado. La app no usa IA en tiempo de ejecución.
+
+**Fuentes.** Concejo de Bogotá (2025), Secretaría Distrital de Ambiente, UAESP (relleno Doña Juana), Unsplash (imágenes) y Esri World Imagery (mapa base). Las empresas de recepción y los factores de impacto son **datos de prototipo**: los 16 puntos están marcados como «Dato ficticio» y deben verificarse antes de cualquier uso real.
+
+**MCP adicional utilizado.** think4ever / ThinkTogether, usado para el concepto, la base de datos MySQL, el servicio de la app y el despliegue del prototipo.
+
+## Stack
+
+- Node.js 18+ y Express
+- MySQL 8 con mysql2
+- HTML, CSS y JS sin framework, más Leaflet con tiles Esri World Imagery
+- bcryptjs, jsonwebtoken y csv-parse
+
+## Estructura
+
+    server.js              punto de entrada
+    db.js                  pool MySQL
+    config/env.js          lectura de variables de entorno
+    db/schema.sql          tablas
+    db/seed.js             siembra desde data.csv e impacto.csv
+    routes/ controllers/ services/ middleware/ utils/
+    public/index.html      SPA
+    public/css/styles.css
+    public/js/             app.js, api.js, auth.js, ui.js, router.js, i18n.js, views/
+    BLUEPRINT.md           blueprint de 16 puntos
+
+## Variables de entorno
+
+| Variable | Uso |
+|---|---|
+| DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME | Conexión MySQL |
+| PORT | Puerto HTTP |
+| JWT_SECRET | Clave para firmar las sesiones |
+
+Si falta alguna, el servidor no arranca y muestra el nombre de la variable que falta.
+
+## Ejecución local
+
+1. Crear la base de datos y aplicar el esquema:
+
+       mysql -u USUARIO -p NOMBRE_BD < db/schema.sql
+
+2. Copiar `data.csv` e `impacto.csv` en la raíz del proyecto.
+3. Instalar las dependencias y arrancar:
+
+       npm install
+       npm start
+
+El servidor siembra `empresas` e `impacto` al arrancar. Si un CSV no existe, el servidor arranca igual y lo indica en el log.
+
+## Correr en local (Windows)
+
+Requisitos: Node.js 20.6 o superior (para `--env-file`) y MySQL 8 con el cliente `mysql` en el PATH.
+
+1. Coloca el código en la carpeta del proyecto:
+
+       git clone URL_DEL_REPOSITORIO C:\programacion\ecoCommit
+       cd C:\programacion\ecoCommit
+
+2. Crea la base de datos:
+
+       mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS ecocommit CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+3. Aplica el esquema y los datos de ejemplo (16 puntos en Bogotá, Soacha y Chía, y 6 factores de impacto).
+
+   En **cmd**:
+
+       mysql -u root -p --default-character-set=utf8mb4 ecocommit < db\schema.sql
+       mysql -u root -p --default-character-set=utf8mb4 ecocommit < db\demo.sql
+
+   En **PowerShell** (`<` no funciona ahí):
+
+       mysql -u root -p --default-character-set=utf8mb4 ecocommit -e "source db/schema.sql"
+       mysql -u root -p --default-character-set=utf8mb4 ecocommit -e "source db/demo.sql"
+
+4. Crea tu archivo `.env` a partir de la plantilla y edita la contraseña de MySQL y `JWT_SECRET`:
+
+       copy .env.example .env            (cmd)
+       Copy-Item .env.example .env       (PowerShell)
+
+5. Instala las dependencias y arranca:
+
+       npm install
+       npm run local
+
+6. Abre http://localhost:3000 en el navegador.
+
+Si no tienes `data.csv` ni `impacto.csv`, el log mostrará un aviso de siembra. Es normal: los datos ya vienen de `db/demo.sql`.
+
+`.env` y `node_modules` están en `.gitignore` y no se suben al repositorio.
+
+## Formato de los CSV
+
+Se acepta `,` o `;` como separador y la primera fila debe ser la cabecera.
+
+`data.csv`:
+
+    ciudad,nombre,residuo,subtipo,direccion,lat,lon,horario,costo_cop,url_fuente,fecha_verificacion
+
+`impacto.csv`:
+
+    residuo,unidad,litros_agua,kg_co2
+
+Detalles de interpretación:
+
+- `residuo` se reconoce por palabra clave: aceite, pila/batería, medicamento, bombilla/lámpara, químico, pintura/solvente.
+- `costo_cop` acepta `0`, `Gratis` o un valor como `15000` o `$15.000`.
+- `fecha_verificacion` acepta `AAAA-MM-DD` o `DD/MM/AAAA`.
+
+## Volver a sembrar
+
+La siembra es idempotente: actualiza los registros existentes y no los duplica.
+
+- Reiniciar el servicio, o
+- ejecutar `npm run seed`.
+
+## API
+
+| Método | Ruta | Auth |
+|---|---|---|
+| POST | api/auth/register | No |
+| POST | api/auth/login | No |
+| GET | api/auth/me | Bearer |
+| GET | api/empresas?ciudad=bogota&residuos=aceite,pilas | No |
+| GET | api/impacto | No |
+| POST | api/registros  `{ "items": [{ "residuo": "pilas", "cantidad": 2 }] }` | Bearer |
+| GET | api/registros/resumen | Bearer |
