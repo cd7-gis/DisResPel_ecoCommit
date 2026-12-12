@@ -2,10 +2,10 @@
 SET NAMES utf8mb4;
 
 INSERT IGNORE INTO impacto (residuo, unidad, litros_agua, kg_co2) VALUES
-('Aceite de cocina usado', 'litro', 1000.00, 2.500),
+('Aceite de cocina usado', 'litro', 40000.00, 2.500),
 ('Pilas y baterías', 'unidad', 3000.00, 0.050),
 ('Medicamentos vencidos', 'kg', 500.00, 1.200),
-('Bombillas fluorescentes', 'unidad', 30000.00, 0.100),
+('Bombillas fluorescentes', 'unidad', 6000.00, 0.100),
 ('Químicos domésticos', 'litro', 1000.00, 1.500),
 ('Pinturas y solventes', 'litro', 800.00, 2.000);
 

@@ -87,6 +87,14 @@ window.I18n = (function () {
         impact: 'Impacto ambiental',
         impactText: 'Por cada {unidad} dispuesto correctamente proteges ~{litros} L de agua y evitas ~{co2} kg de CO₂.',
         noImpact: 'Aún no hay datos de impacto para este residuo.',
+        impactSource: {
+          aceite: 'Agua: estudio de Gonzales Canal y Gonzáles Ubierna (2017), citado por SINIA Perú. CO₂: dato de prototipo.',
+          pilas: 'Agua: Senado de la Nación Argentina, valor para pila común. CO₂: dato de prototipo.',
+          bombillas: 'Agua: Concejo de Bogotá, Proyecto de Acuerdo 49 de 2015. CO₂: dato de prototipo.',
+          medicamentos: 'Dato de prototipo, sin fuente verificada.',
+          quimicos: 'Dato de prototipo, sin fuente verificada.',
+          pinturas: 'Dato de prototipo, sin fuente verificada.'
+        },
         companies: 'Puntos de recepción',
         empty: 'No encontramos puntos de recepción para este residuo en {city}.',
         fictional: 'Dato ficticio',
@@ -246,6 +254,14 @@ window.I18n = (function () {
         impact: 'Environmental impact',
         impactText: 'For every {unidad} properly disposed of you protect ~{litros} L of water and avoid ~{co2} kg of CO₂.',
         noImpact: 'There is no impact data for this waste yet.',
+        impactSource: {
+          aceite: 'Water: study by Gonzales Canal and Gonzáles Ubierna (2017), cited by SINIA Peru. CO₂: prototype data.',
+          pilas: 'Water: Argentine National Senate, value for a common battery. CO₂: prototype data.',
+          bombillas: 'Water: Bogotá City Council, Agreement Project 49 of 2015. CO₂: prototype data.',
+          medicamentos: 'Prototype data, no verified source.',
+          quimicos: 'Prototype data, no verified source.',
+          pinturas: 'Prototype data, no verified source.'
+        },
         companies: 'Drop-off points',
         empty: 'We found no drop-off points for this waste in {city}.',
         fictional: 'Fictional data',

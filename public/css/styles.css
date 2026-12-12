@@ -831,6 +831,8 @@ input:focus { outline: none; border-color: var(--primary); box-shadow: var(--rin
 .legend-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--border-strong); }
 
 .map-empty { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+.impact-source { display: flex; gap: 0.4rem; align-items: flex-start; margin-top: 0.6rem; font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+.impact-source i { margin-top: 0.2rem; }
 
 .leaflet-popup-content { font-family: var(--font-sans); font-size: 0.88rem; line-height: 1.45; }
 

@@ -26,9 +26,66 @@ Asistente para que hogares y familias de Bogotá, Soacha y Chía dispongan corre
 - **Think (asistente de IA de ThinkTogether):** generó el blueprint, el esquema MySQL, el backend Express y el frontend a partir de ese prompt.
 - El equipo revisó y validó todo el resultado. La app no usa IA en tiempo de ejecución.
 
-**Fuentes.** Concejo de Bogotá (2025), Secretaría Distrital de Ambiente, UAESP (relleno Doña Juana), Unsplash (imágenes) y Esri World Imagery (mapa base). Las empresas de recepción y los factores de impacto son **datos de prototipo**: los 16 puntos están marcados como «Dato ficticio» y deben verificarse antes de cualquier uso real.
+### Cómo se construyó el prompt
+
+El prompt de la interfaz se redactó con apoyo de Codex y luego se desplegó en Think4ever / ThinkTogether para generar la app.
+
+![Prompt usado en Think4ever](docs/prompt-codex-think4ever.png)
+
+**Fuentes.** Concejo de Bogotá (2025), Secretaría Distrital de Ambiente, UAESP (relleno Doña Juana), Unsplash (imágenes) y Esri World Imagery (mapa base). Las empresas de recepción son **datos de prototipo**: los 16 puntos están marcados como «Dato ficticio» y deben verificarse antes de cualquier uso real.
+
+**Factores de impacto (litros de agua protegidos).** Fórmula: `litros_agua_protegidos = cantidad × factor`.
+
+| Residuo | Factor | Unidad | Fuente |
+|---|---|---|---|
+| Aceite de cocina usado | 40.000 L | litro | Gonzales Canal y Gonzáles Ubierna (2017), citado en el diagnóstico de SINIA Perú |
+| Bombillas fluorescentes | 6.000 L | unidad | Concejo de Bogotá, Proyecto de Acuerdo 49 de 2015 |
+| Pilas y baterías | 3.000 L | unidad | Senado de la Nación Argentina (valor para pila común, el más conservador) |
+| Medicamentos vencidos | 500 L | kg | Dato de prototipo, sin fuente verificada |
+| Químicos domésticos | 1.000 L | litro | Dato de prototipo, sin fuente verificada |
+| Pinturas y solventes | 800 L | litro | Dato de prototipo, sin fuente verificada |
+
+> Advertencia: los factores de medicamentos, químicos y pinturas, y todos los valores de CO₂, son **datos de prototipo** sin fuente verificada. La pantalla de Resultados muestra la fuente o este aviso en la caja «Impacto» de cada residuo.
 
 **MCP adicional utilizado.** think4ever / ThinkTogether (este espacio de trabajo) para el concepto, la base de datos MySQL, el servicio de la app y el despliegue; GitHub para el control de versiones y la publicación del código (https://github.com/cd7-gis); y Codex como apoyo para redactar el prompt de la interfaz.
+
+## Capturas de pantalla
+
+Recorrido completo de la app: Residuos → Resultados → Confirmación → Mi impacto.
+
+### 1. Selección de ciudad y residuos
+
+![Paso 1: selección de la ciudad y de los residuos peligrosos mediante chips](docs/capturas/01-seleccion-residuos.png)
+
+### 2. Resultados para envases de químicos
+
+![Paso 2: resultados para envases de químicos con las cajas de preparación e impacto, la tarjeta «Dato ficticio» y el mapa Leaflet con imágenes Esri](docs/capturas/02-resultados-quimicos.png)
+
+### 3. Resultados para aceite usado y mapa
+
+![Paso 2: resultados para aceite de cocina usado con los puntos de recepción y la leyenda del mapa](docs/capturas/03-resultados-aceite-mapa.png)
+
+### 4. Confirmación de cantidades
+
+![Paso 3: formulario de cantidades por residuo con el botón «Ya lo llevé»](docs/capturas/04-confirmacion-cantidades.png)
+
+### 5. Entrega registrada
+
+![Paso 3: mensaje de entrega registrada con el impacto ambiental acumulado](docs/capturas/05-confirmacion-registrado.png)
+
+### 6. Mi impacto: resumen
+
+![Panel Mi impacto con el total de residuos entregados, los litros de agua protegidos y los kg de CO₂ evitados](docs/capturas/06-mi-impacto-resumen.png)
+
+### 7. Mi impacto: desglose por residuo
+
+![Panel Mi impacto con el desglose y las barras de impacto por tipo de residuo](docs/capturas/07-mi-impacto-por-residuo.png)
+
+## Proceso de desarrollo
+
+La app se desarrolló con Codex, que ayudó a redactar el prompt, y se ejecutó en T4E (Think4ever / ThinkTogether).
+
+![Prompt redactado con Codex y la app ejecutándose en T4E](docs/capturas/08-desarrollo-codex-t4e.png)
 
 ## Stack
 

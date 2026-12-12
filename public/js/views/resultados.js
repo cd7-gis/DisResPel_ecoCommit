@@ -73,6 +73,7 @@ window.Views.resultados = (function () {
           <div class="info-box box-impact">
             <div class="info-box-head"><span aria-hidden="true">💧</span><h3>${esc(t('results.impact'))}</h3></div>
             <p>${impacto}</p>
+            <p class="impact-source"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>${esc(t('results.impactSource.' + k))}</span></p>
           </div>
         </div>
         <h3 class="subsection-title"><i class="fa-solid fa-building" aria-hidden="true"></i>${esc(t('results.companies'))}</h3>
