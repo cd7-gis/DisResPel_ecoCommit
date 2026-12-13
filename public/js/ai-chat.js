@@ -8,7 +8,7 @@
       placeholder: 'Escribe tu pregunta…',
       send: 'Enviar',
       typing: 'Escribiendo…',
-      requestError: 'No pude conectarme en este momento. Consulta la guía principal de DisResPel e inténtalo de nuevo.',
+      requestError: 'El asistente está en mantenimiento. Por favor, consulta la Guía Ambiental y Eco Tips mientras vuelve a estar disponible.',
       inputLabel: 'Tu pregunta',
       tooLong: 'La pregunta debe tener máximo 500 caracteres.'
     },
@@ -20,7 +20,7 @@
       placeholder: 'Type your question…',
       send: 'Send',
       typing: 'Typing…',
-      requestError: 'I could not connect right now. Check the main DisResPel guide and try again.',
+      requestError: 'The assistant is under maintenance. Please check the Environmental Guide and Eco Tips while it becomes available again.',
       inputLabel: 'Your question',
       tooLong: 'Your question must be 500 characters or fewer.'
     }

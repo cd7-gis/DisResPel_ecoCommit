@@ -174,7 +174,7 @@ window.GuestLog = (function () {
   Router.register('confirmacion', Views.confirmacion);
   Router.register('impacto', Views.impacto);
   Router.register('guia', Views.guia);
-  Router.register('eco-tips', Views.ecoTips);
+  Router.register('eco-tips', Views.guia);
 
   I18n.setLang(prefs.lang);
   aplicarPrefs();

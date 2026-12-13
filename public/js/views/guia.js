@@ -60,6 +60,7 @@ window.Views.guia = (function () {
         '<section class="card guide-section"><h2 class="section-title"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>' +
         esc(I18n.t('guide.laws')) + '</h2><div class="guide-grid">' +
         renderCards(data.legislation || [], 'law', data.sources || []) + '</div></section>' +
+        (window.EcoTips ? window.EcoTips.renderSection() : '') +
         '<section class="card guide-sources-foot"><h2 class="section-title"><i class="fa-solid fa-book-open" aria-hidden="true"></i>' +
         esc(I18n.t('guide.officialSources')) + '</h2><p>' + esc(I18n.t('guide.sourceHint')) + '</p><div class="guide-source-list">' +
         (data.sources || []).map((source) => '<a class="guide-source-link" href="' + esc(source.url) +
