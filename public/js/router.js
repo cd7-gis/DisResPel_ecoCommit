@@ -51,7 +51,7 @@ window.Router = (function () {
       if (on) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    document.title = I18n.t('titles.' + name) + ' · DisRespel';
+    document.title = I18n.t('titles.' + name) + ' · DisResPel';
     window.scrollTo(0, 0);
     Promise.resolve(view.render(container)).catch((err) => {
       console.error(err);

@@ -41,7 +41,7 @@ window.Views.ecoTips = (function () {
     const esc = UI.esc;
     const cards = tips[en ? 'en' : 'es'].map((tip) =>
       '<article class="eco-tip-card">' +
-        (tip.photo ? '<img class="eco-tip-image" src="' + esc(tip.photo) + '" alt="' + esc(t.imageAlt) + '" loading="lazy" decoding="async">' : '') +
+        (tip.photo ? '<img class="eco-tip-image" src="' + esc(tip.photo) + '" alt="" loading="lazy" decoding="async">' : '') +
         '<div class="eco-tip-copy"><span class="eco-tip-icon"><i class="fa-solid ' + esc(tip.icon) + '" aria-hidden="true"></i></span>' +
         '<h2>' + esc(tip.title) + '</h2><p>' + esc(tip.text) + '</p>' +
         (tip.source ? '<a class="eco-tip-source" href="' + esc(tip.source) + '" target="_blank" rel="noopener noreferrer">' + esc(tip.sourceLabel) + '</a>' : '') +

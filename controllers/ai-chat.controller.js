@@ -2,7 +2,7 @@ const { buildContext } = require('../services/ai-knowledge.service');
 const aiService = require('../ai_service');
 const { generateReply } = require('../services/ai/provider');
 
-const SYSTEM_PROMPT = 'Eres DisRespel IA, un experto en gestión ambiental de Bogotá. Tienes permitido saludar, dar guías de separación (blanco, verde, negro) y explicar los tipos de residuos. SIEMPRE basa tus respuestas en la legislación colombiana (Decreto 1076 de 2015, Resolución 2184 de 2019). Si el usuario pregunta algo fuera de este ámbito, indícale amablemente que solo manejas temas ambientales. Responde de forma cálida y educativa.';
+const SYSTEM_PROMPT = 'Eres el asistente de DisResPel. Saluda, explica cómo separar, y ayuda con dudas. Basa tus respuestas en el contexto proporcionado (legislación colombiana) y no inventes información.';
 const PROVIDER_ERROR = 'El asistente está experimentando alta demanda. Por favor, intenta de nuevo en unos minutos.';
 const MAX_MESSAGE_LENGTH = 500;
 const MAX_HISTORY_MESSAGES = 10;
@@ -54,7 +54,7 @@ async function chat(req, res) {
     return res.status(500).json({ error: 'El proveedor de IA configurado no es válido.' });
   }
   if (!keyExists) {
-    return res.status(503).json({ error: 'El asistente no está configurado todavía. Consulta la guía ambiental o el mapa interactivo de DisRespel.' });
+    return res.status(503).json({ error: 'El asistente no está configurado todavía. Consulta la guía ambiental o el mapa interactivo de DisResPel.' });
   }
 
   try {
@@ -75,7 +75,7 @@ async function chat(req, res) {
   } catch (error) {
     console.error('AI chat request failed:', error.status || error.code || error.name || 'unknown_error');
     if (error.code === 'AI_PROVIDER_KEY_MISSING') {
-      return res.status(503).json({ error: 'El asistente no está configurado todavía. Consulta la guía ambiental o el mapa interactivo de DisRespel.' });
+      return res.status(503).json({ error: 'El asistente no está configurado todavía. Consulta la guía ambiental o el mapa interactivo de DisResPel.' });
     }
     return res.status(500).json({ error: PROVIDER_ERROR });
   }

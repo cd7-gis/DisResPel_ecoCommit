@@ -131,7 +131,7 @@
       "title": "Resolución 472 de 2017 y Resolución 1257 de 2021 · RCD",
       "icon": "fa-person-digging",
       "summary": "Reglamentan la gestión integral de los residuos de construcción y demolición y las responsabilidades de generadores, gestores y autoridades; la Resolución 1257 modificó la 472.",
-      "practical": "Para obras, consulta el programa de manejo de RCD y el registro de gestores de la autoridad ambiental competente. No uses los puntos del prototipo DisRespel como destinos verificados.",
+      "practical": "Para obras, consulta el programa de manejo de RCD y el registro de gestores de la autoridad ambiental competente. No uses los puntos del prototipo DisResPel como destinos verificados.",
       "source_ids": [
         "resolucion-472",
         "resolucion-1257"
@@ -150,7 +150,7 @@
         "buenas noches",
         "saludos"
       ],
-      "answer": "Hola, soy tu asistente ambiental de DisRespel. ¿En qué te ayudo con residuos, separación o gestión ambiental en Bogotá?",
+      "answer": "Hola, soy tu asistente ambiental de DisResPel. ¿En qué te ayudo con residuos, separación o gestión ambiental en Bogotá?",
       "source_ids": []
     },
     {
@@ -286,7 +286,7 @@
     },
     {
       "id": "aceite",
-      "category": "DisRespel",
+      "category": "DisResPel",
       "title": "Aceite de cocina usado",
       "keywords": [
         "aceite usado",
@@ -300,7 +300,7 @@
     },
     {
       "id": "medicamentos",
-      "category": "DisRespel",
+      "category": "DisResPel",
       "title": "Medicamentos vencidos",
       "keywords": [
         "medicamento vencido",
@@ -314,7 +314,7 @@
     },
     {
       "id": "pilas",
-      "category": "DisRespel",
+      "category": "DisResPel",
       "title": "Pilas y baterías",
       "keywords": [
         "pila",

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="DisResPel: Transforma tus residuos, protege tus ecosistemas. Guía de disposición responsable en Bogotá, Soacha y Chía.">
-<title>DisRespel Bogotá Región</title>
+<title>DisResPel — Transforma tus residuos, protege tus ecosistemas.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/accessibility.css">
 </head>
 <body>
+<a class="skip-link" href="#app">Saltar al contenido principal</a>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#/inicio">
@@ -51,7 +52,7 @@
     </div>
   </div>
 </header>
-<main id="app" class="app" tabindex="-1"></main>
+<main id="app" class="app" tabindex="-1" aria-label="Contenido principal"></main>
 <footer class="footer">
   <p><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span data-i18n="home.notice"></span></p>
 </footer>
@@ -68,7 +69,9 @@
 <script src="js/views/confirmacion.js"></script>
 <script src="js/views/impacto.js"></script>
 <script src="js/views/guia.js"></script>
+<script src="js/views/eco-tips.js"></script>
 <script src="js/app.js"></script>
+<script src="js/accessibility.js"></script>
 <script src="js/ai-chat.js"></script>
 </body>
 </html>

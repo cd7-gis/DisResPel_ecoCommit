@@ -1,0 +1,9 @@
+#btn-read-screen.is-active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.a11y-transcript-dialog { width: min(760px, calc(100vw - 2rem)); max-width: none; max-height: min(82vh, 760px); padding: 0; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg); }
+.a11y-transcript-dialog::backdrop { background: rgba(7, 20, 14, .64); }
+.a11y-transcript-header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+.a11y-transcript-header h2 { margin: 0; font-size: 1.15rem; }
+.a11y-transcript-content { max-height: calc(82vh - 76px); overflow: auto; padding: 1.25rem; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; color: var(--text-soft); }
+.skip-link { position: fixed; z-index: 3000; top: .5rem; left: .5rem; padding: .75rem 1rem; transform: translateY(-160%); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg); }
+.skip-link:focus { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { #ai-chat-fab, .btn, .nav a { transition: none !important; scroll-behavior: auto !important; } }

@@ -1,8 +1,10 @@
- # DisRespel - Bogotá 🌿
+# DisResPel
+
+*Transforma tus residuos, protege tus ecosistemas.*
  
 Asistente para que hogares y familias de Bogotá, Soacha y Chía dispongan correctamente sus residuos peligrosos y midan su impacto ambiental.
 
-> Prototipo de hackatón. No es un canal oficial de la Alcaldía de Bogotá ni de ninguna entidad pública. Verifica la información en la fuente oficial.
+> Este es un prototipo de hackatón. No es un canal oficial de la Alcaldía de Bogotá, ni de la Gobernación de Cundinamarca, ni de ninguna entidad pública. Los datos de las empresas son ficticios para el prototipo.
 
 ## Equipo ecoCommit
 
@@ -18,7 +20,7 @@ Asistente para que hogares y familias de Bogotá, Soacha y Chía dispongan corre
 
 **Beneficio.** En menos de un minuto la persona sabe cómo preparar su residuo, dónde llevarlo y cuánta agua y CO₂ evita al hacerlo.
 
-**Solución.** Una SPA donde la persona elige su ciudad y entre 6 tipos de residuo: aceite de cocina, pilas, medicamentos, bombillas, químicos y pinturas. La app muestra una guía de preparación y los puntos de recepción en un mapa Leaflet con imágenes Esri. Con el botón «Ya lo llevé» se registra la entrega, y el panel «Mi impacto» acumula el agua y el CO₂ evitados. Funciona en modo invitado, en español e inglés y con opciones de accesibilidad. Además, la app cuenta con un Asistente de IA flotante (RAG/LLM) que permite a los usuarios hacer consultas abiertas en tiempo real sobre casos atípicos, mejorando la accesibilidad de la información. Además, incluye la sección «Guía Ambiental» con separación por colores, tipos de residuos, normativa y enlaces a fuentes oficiales.
+**Solución.** Una SPA donde la persona elige su ciudad y entre 6 tipos de residuo: aceite de cocina, pilas, medicamentos, bombillas, químicos y pinturas. La app muestra una guía de preparación y los puntos de recepción en un mapa Leaflet con imágenes Esri. Con el botón «Ya lo llevé» se registra la entrega, y el panel «Mi impacto» acumula el agua y el CO₂ evitados. Funciona en modo invitado, en español e inglés y con opciones de accesibilidad. Además, la app cuenta con un Asistente de IA flotante (RAG/LLM) que permite a los usuarios hacer consultas abiertas en tiempo real sobre casos atípicos, mejorando la accesibilidad de la información. Además, incluye la sección «Guía Ambiental» con separación por colores, tipos de residuos, normativa y enlaces a fuentes oficiales, y una página «Eco Tips» con recomendaciones prácticas e imágenes. El mapa incorpora un contorno GeoJSON esquemático de cobertura regional y códigos únicos por punto.
 
 ### Contexto ampliado: el problema y la oportunidad
 
@@ -26,7 +28,7 @@ Asistente para que hogares y familias de Bogotá, Soacha y Chía dispongan corre
 
 La mayoría de las familias no sabe cómo preparar estos residuos y, ante la falta de información clara, terminan arrojándolos a la basura común o al desagüe. Esto genera un impacto devastador: la contaminación de los páramos que nos surten de agua, el envenenamiento de nuestros humedales y una presión innecesaria sobre el relleno sanitario Doña Juana. El problema no es la falta de voluntad de la gente, sino la **falta de un puente de información inmediato**.
 
-**La oportunidad: un ecosistema para empresas y empleos verdes.** DisRespel no es solo una guía ciudadana: su visión es ser un **directorio vivo y conector entre la ciudadanía y el sector empresarial**. En este prototipo los puntos de recepción son datos ficticios; en una versión real los publicarían gestores verificados.
+**La oportunidad: un ecosistema para empresas y empleos verdes.** DisResPel no es solo una guía ciudadana: su visión es ser un **directorio vivo y conector entre la ciudadanía y el sector empresarial**. En este prototipo los puntos de recepción son datos ficticios; en una versión real los publicarían gestores verificados.
 
 1. **Visibilidad para gestores de residuos.** Muchas empresas, fundaciones y emprendimientos locales dedicados al acopio y tratamiento de residuos peligrosos operan en el anonimato. La app les ofrece una vitrina digital para mostrar sus servicios, horarios y puntos de recolección a miles de ciudadanos que buscan exactamente lo que ellos ofrecen.
 2. **Impulso al empleo verde.** Al facilitar que los hogares lleven correctamente estos materiales, aumenta el volumen de residuos recuperables. Esto dinamiza la cadena de valor de la economía circular y fomenta la creación de empleos técnicos en plantas de tratamiento y logística.
@@ -34,7 +36,7 @@ La mayoría de las familias no sabe cómo preparar estos residuos y, ante la fal
 
 **El beneficio para el ciudadano.** Para las familias, la app reduce la fricción a cero. Saben exactamente qué hacer con su residuo, dónde llevarlo en su localidad o municipio y en qué horario. Además, al acumular su «Impacto ambiental» en la app, el ciudadano empodera su acción individual y comprueba, con estimaciones con fuente citada (litros de agua protegidos, kg de CO₂ evitados), que su esfuerzo en casa ayuda directamente a los ecosistemas de la región.
 
-**Uso de IA y MCP:** Utilizamos Think4Ever como plataforma central y conectamos OpenAI Codex vía MCP para la generación y mejora del código. Para garantizar la seguridad del usuario, implementamos un enfoque híbrido: la preparación de residuos peligrosos se basa en reglas deterministas y fuentes oficiales para evitar alucinaciones, complementado con un **Asistente de IA en tiempo de ejecución (integrado vía API de OpenAI)** que resuelve dudas en lenguaje natural. El equipo revisó y validó todo el código generado, asegurando que la IA esté contenida por un System Prompt estricto.
+**Uso de IA y MCP:** Utilizamos Think4Ever como plataforma central y conectamos OpenAI Codex vía MCP. Para garantizar la seguridad del usuario, implementamos un enfoque híbrido (RAG + API de OpenAI): las reglas deterministas y la recuperación léxica desde `knowledge_base.json` ofrecen respuestas locales; cuando no hay una coincidencia suficiente, el asistente puede usar la API de OpenAI con esa base de conocimiento como contexto y un System Prompt que limita el tema y evita inventar información. El uso generativo requiere configurar `OPENAI_API_KEY` en el entorno del servidor; la clave nunca se expone en el frontend.
 
 ### Cómo se construyó el prompt
 
@@ -42,7 +44,18 @@ El prompt de la interfaz se redactó con apoyo de Codex y luego se desplegó en 
 
 ![Prompt usado en Think4ever](docs/prompt-codex-think4ever.png)
 
-**Fuentes.** Concejo de Bogotá (2025), Secretaría Distrital de Ambiente, UAESP (relleno Doña Juana), Unsplash (imágenes) y Esri World Imagery (mapa base). Las empresas de recepción son **datos de prototipo**: los 16 puntos están marcados como «Dato ficticio» y deben verificarse antes de cualquier uso real.
+## Fuentes y Trazabilidad
+
+- [Concejo de Bogotá](https://concejodebogota.gov.co/) — contexto e iniciativas ambientales distritales; los factores de impacto de la app son estimaciones de prototipo y deben leerse con las advertencias de cada pantalla.
+- [SINIA Perú: material educativo sobre aceite de cocina usado](https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/62-%20RA%202024%20MD%20PICHANAQUI%20%20%28JUN%C3%8DN%29.pdf) — referencia educativa para ilustrar que el aceite usado puede afectar el agua; no representa una medición local de Bogotá.
+- [Decreto 1076 de 2015 — Sector Ambiente](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=78153).
+- [Resolución 2184 de 2019 — Código de Colores](https://www.minambiente.gov.co/documento-normativa/resolucion-2184-de-2019/).
+- [Ley 1259 de 2008 — Comparendo Ambiental](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34388).
+- [Secretaría Distrital de Ambiente — recolección de aceite vegetal usado](https://www2.ambientebogota.gov.co/nosotros/gestion-ambiental/bogota-sostenible/consumo-sostenible/ciclo-de-vida/recoleccion-de-aceite-vegetal-usado).
+- [CVC — manejo del aceite de cocina usado](https://cvc.gov.co/boletin-prensa-140-2024).
+- [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9) — mapa base.
+
+Este es un prototipo de hackatón. No es un canal oficial de la Alcaldía de Bogotá, ni de la Gobernación de Cundinamarca, ni de ninguna entidad pública. Los datos de las empresas son ficticios para el prototipo. El contorno del mapa es esquemático, no oficial; los puntos de recepción y factores ambientales deben verificarse antes de cualquier uso real.
 
 **Factores de impacto (litros de agua protegidos).** Fórmula: `litros_agua_protegidos = cantidad × factor`.
 
@@ -65,31 +78,31 @@ Recorrido completo de la app: Residuos → Resultados → Confirmación → Mi i
 
 ### 1. Selección de ciudad y residuos
 
-![Paso 1: selección de la ciudad y de los residuos peligrosos mediante chips](docs/capturas/01-seleccion-residuos.png)
+
 
 ### 2. Resultados para envases de químicos
 
-![Paso 2: resultados para envases de químicos con las cajas de preparación e impacto, la tarjeta «Dato ficticio» y el mapa Leaflet con imágenes Esri](docs/capturas/02-resultados-quimicos.png)
+
 
 ### 3. Resultados para aceite usado y mapa
 
-![Paso 2: resultados para aceite de cocina usado con los puntos de recepción y la leyenda del mapa](docs/capturas/03-resultados-aceite-mapa.png)
+
 
 ### 4. Confirmación de cantidades
 
-![Paso 3: formulario de cantidades por residuo con el botón «Ya lo llevé»](docs/capturas/04-confirmacion-cantidades.png)
+
 
 ### 5. Entrega registrada
 
-![Paso 3: mensaje de entrega registrada con el impacto ambiental acumulado](docs/capturas/05-confirmacion-registrado.png)
+
 
 ### 6. Mi impacto: resumen
 
-![Panel Mi impacto con el total de residuos entregados, los litros de agua protegidos y los kg de CO₂ evitados](docs/capturas/06-mi-impacto-resumen.png)
+
 
 ### 7. Mi impacto: desglose por residuo
 
-![Panel Mi impacto con el desglose y las barras de impacto por tipo de residuo](docs/capturas/07-mi-impacto-por-residuo.png)
+
 
 ## Proceso de desarrollo
 

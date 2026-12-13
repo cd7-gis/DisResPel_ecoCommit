@@ -94,7 +94,9 @@ window.Views.resultados = (function () {
     const esc = UI.esc;
     const ciudad = UI.CIUDADES.find((c) => c.key === State.ciudad) || UI.CIUDADES[0];
     const mapEl = container.querySelector('#map');
-    const map = L.map(mapEl, { scrollWheelZoom: false }).setView(ciudad.center, ciudad.zoom);
+    const map = L.map(mapEl, { scrollWheelZoom: false, keyboard: true }).setView(ciudad.center, ciudad.zoom);
+    mapEl.setAttribute('role', 'application');
+    mapEl.setAttribute('aria-label', I18n.t('map.mapLabel'));
     L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(map);
     const markers = {};
     const bounds = [];
