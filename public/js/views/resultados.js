@@ -89,6 +89,74 @@ window.Views.resultados = (function () {
     return (type || 'PUNTO') + '-' + uniqueId;
   }
 
+  function origenNacionalToLonLat(coordinate) {
+    const [easting, northing] = coordinate;
+    const a = 6378137;
+    const flattening = 1 / 298.257222101;
+    const eccentricitySquared = flattening * (2 - flattening);
+    const secondEccentricitySquared = eccentricitySquared / (1 - eccentricitySquared);
+    const scale = 0.9992;
+    const latitudeOrigin = 4 * Math.PI / 180;
+    const longitudeOrigin = -73 * Math.PI / 180;
+    const falseEasting = 5000000;
+    const falseNorthing = 2000000;
+    const x = (easting - falseEasting) / scale;
+    const y = (northing - falseNorthing) / scale;
+    const e2 = eccentricitySquared;
+    const meridionalArc = (latitude) => a * (
+      (1 - e2 / 4 - 3 * e2 ** 2 / 64 - 5 * e2 ** 3 / 256) * latitude
+      - (3 * e2 / 8 + 3 * e2 ** 2 / 32 + 45 * e2 ** 3 / 1024) * Math.sin(2 * latitude)
+      + (15 * e2 ** 2 / 256 + 45 * e2 ** 3 / 1024) * Math.sin(4 * latitude)
+      - (35 * e2 ** 3 / 3072) * Math.sin(6 * latitude)
+    );
+    const m0 = meridionalArc(latitudeOrigin);
+    const mu = (m0 + y) / (a * (1 - e2 / 4 - 3 * e2 ** 2 / 64 - 5 * e2 ** 3 / 256));
+    const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+    const phi1 = mu
+      + (3 * e1 / 2 - 27 * e1 ** 3 / 32) * Math.sin(2 * mu)
+      + (21 * e1 ** 2 / 16 - 55 * e1 ** 4 / 32) * Math.sin(4 * mu)
+      + (151 * e1 ** 3 / 96) * Math.sin(6 * mu)
+      + (1097 * e1 ** 4 / 512) * Math.sin(8 * mu);
+    const sinPhi = Math.sin(phi1);
+    const cosPhi = Math.cos(phi1);
+    const tanPhi = Math.tan(phi1);
+    const n1 = a / Math.sqrt(1 - e2 * sinPhi ** 2);
+    const t1 = tanPhi ** 2;
+    const c1 = secondEccentricitySquared * cosPhi ** 2;
+    const r1 = a * (1 - e2) / Math.pow(1 - e2 * sinPhi ** 2, 1.5);
+    const d = x / n1;
+    const latitude = phi1 - (n1 * tanPhi / r1) * (
+      d ** 2 / 2
+      - (5 + 3 * t1 + 10 * c1 - 4 * c1 ** 2 - 9 * secondEccentricitySquared) * d ** 4 / 24
+      + (61 + 90 * t1 + 298 * c1 + 45 * t1 ** 2 - 252 * secondEccentricitySquared - 3 * c1 ** 2) * d ** 6 / 720
+      - (1385 + 3633 * t1 + 4092 * c1 + 1575 * t1 ** 2) * d ** 8 / 40320
+    );
+    const longitude = longitudeOrigin + (
+      d
+      - (1 + 2 * t1 + c1) * d ** 3 / 6
+      + (5 - 2 * c1 + 28 * t1 - 3 * c1 ** 2 + 8 * secondEccentricitySquared + 24 * t1 ** 2) * d ** 5 / 120
+      - (61 + 662 * t1 + 1320 * t1 ** 2 + 720 * t1 ** 3) * d ** 7 / 5040
+    ) / cosPhi;
+    return [longitude * 180 / Math.PI, latitude * 180 / Math.PI];
+  }
+
+  function reprojectMunicipalGeoJSON(data) {
+    const sourceCrs = data.crs && data.crs.properties && data.crs.properties.name;
+    if (sourceCrs !== 'EPSG:9377') throw new Error('Expected municipal boundaries in EPSG:9377.');
+    const transform = (node) => {
+      if (Array.isArray(node) && typeof node[0] === 'number') return origenNacionalToLonLat(node);
+      return node.map(transform);
+    };
+    const { crs, ...rest } = data;
+    return {
+      ...rest,
+      features: data.features.map((feature) => ({
+        ...feature,
+        geometry: { ...feature.geometry, coordinates: transform(feature.geometry.coordinates) }
+      }))
+    };
+  }
+
   function montarMapa(container, empresas) {
     const t = I18n.t;
     const esc = UI.esc;
@@ -103,12 +171,21 @@ window.Views.resultados = (function () {
     const bounds = [];
     let active = true;
     let controlsAdded = false;
-    Router.onLeave(() => { active = false; map.remove(); });
+    let fullscreenChangeHandler = null;
+    let escapeHandler = null;
+    const mapCard = mapEl.closest('.map-card');
+    Router.onLeave(() => {
+      active = false;
+      if (fullscreenChangeHandler) document.removeEventListener('fullscreenchange', fullscreenChangeHandler);
+      if (escapeHandler) document.removeEventListener('keydown', escapeHandler);
+      if (document.fullscreenElement === mapCard) document.exitFullscreen().catch(() => {});
+      mapCard.classList.remove('map-card-expanded');
+      map.remove();
+    });
 
     function addMapControls(boundaryLoaded) {
       if (!active || controlsAdded) return;
       controlsAdded = true;
-      const mapCard = mapEl.closest('.map-card');
       let expandButton = null;
       let fallbackExpanded = false;
 
@@ -157,18 +234,20 @@ window.Views.resultados = (function () {
         return wrap;
       };
       expand.addTo(map);
-      document.addEventListener('fullscreenchange', () => {
+      fullscreenChangeHandler = () => {
         updateExpandButton();
         setTimeout(() => { if (active) map.invalidateSize(); }, 100);
-      });
-      document.addEventListener('keydown', (event) => {
+      };
+      document.addEventListener('fullscreenchange', fullscreenChangeHandler);
+      escapeHandler = (event) => {
         if (event.key === 'Escape' && fallbackExpanded) {
           mapCard.classList.remove('map-card-expanded');
           fallbackExpanded = false;
           updateExpandButton();
           setTimeout(() => { if (active) map.invalidateSize(); }, 100);
         }
-      });
+      };
+      document.addEventListener('keydown', escapeHandler);
 
       const credit = L.control({ position: 'bottomright' });
       credit.onAdd = () => {
@@ -215,7 +294,7 @@ window.Views.resultados = (function () {
       .then((response) => { if (!response.ok) throw new Error('region_outline_unavailable'); return response.json(); })
       .then((geojson) => {
         if (!active) return;
-        const region = L.geoJSON(geojson, {
+        const region = L.geoJSON(reprojectMunicipalGeoJSON(geojson), {
           style: () => ({ color: '#10b981', weight: 2, opacity: 0.95, fill: false, fillOpacity: 0 }),
           interactive: false
         }).addTo(map);
@@ -302,9 +381,10 @@ window.Views.resultados = (function () {
             <p class="map-empty" id="map-empty" hidden>${esc(t('results.mapEmpty'))}</p>
             <div class="map-legend map-legend-panel" role="group" aria-label="Leyenda del mapa">
               <div class="map-legend-section">
-                <strong>Contorno regional esquemático</strong>
-                <span class="map-legend-boundary"><i class="map-legend-line" aria-hidden="true"></i>Bogotá (Contorno)</span>
-                <span class="map-municipality-list">Soacha · Chía · Cota · Funza · Mosquera · Madrid · Cajicá · La Calera · Tenjo · Tabio · Zipaquirá</span>
+                <strong>Límites municipales oficiales · DIVIPOLA</strong>
+                <span class="map-legend-boundary"><i class="map-legend-line" aria-hidden="true"></i>Bogotá, D.C. (11001)</span>
+                <span class="map-municipality-list">Soacha (25754) · Chía (25175) · Cota (25214) · Funza (25286) · Mosquera (25473) · Madrid (25430) · Cajicá (25126) · La Calera (25377) · Tenjo (25799) · Tabio (25785) · Zipaquirá (25899)</span>
+                <small>Fuente IGAC · EPSG:9377, reproyectado para Leaflet.</small>
               </div>
               <div class="map-legend-section">
                 <strong>Puntos de residuos</strong>

@@ -19,7 +19,7 @@ window.I18n = (function () {
         theme: 'Cambiar tema claro/oscuro'
       },
       accessibility: { readScreen: 'Leer pantalla en voz alta', stopReading: 'Detener lectura en voz alta', transcript: 'Ver transcripción del contenido principal', transcriptTitle: 'Transcripción de esta pantalla', noSpeech: 'Este navegador no tiene lectura en voz alta disponible.', noContent: 'No hay contenido para mostrar.' },
-      map: { approximateBoundary: 'Contorno esquemático aproximado de Bogotá, Soacha y Chía; no es un límite oficial.', boundaryUnavailable: 'No se pudo cargar el contorno regional.', mapLabel: 'Mapa interactivo de puntos de recepción en Bogotá, Soacha y Chía.' },
+      map: { approximateBoundary: 'Límites municipales oficiales IGAC/DIVIPOLA; fuente EPSG:9377 reproyectada para Leaflet.', boundaryUnavailable: 'No se pudo cargar el contorno regional.', mapLabel: 'Mapa interactivo de puntos de recepción en Bogotá, Soacha y Chía.' },
       home: {
         region: 'Bogotá · Soacha · Chía',
         subtitle: 'Para hogares y familias',
@@ -190,7 +190,7 @@ window.I18n = (function () {
         theme: 'Toggle light/dark theme'
       },
       accessibility: { readScreen: 'Read this screen aloud', stopReading: 'Stop reading aloud', transcript: 'Show a transcript of the main content', transcriptTitle: 'Transcript of this screen', noSpeech: 'Screen reading is not available in this browser.', noContent: 'There is no content to display.' },
-      map: { approximateBoundary: 'Schematic outline of Bogotá, Soacha and Chía; not an official boundary.', boundaryUnavailable: 'The regional outline could not be loaded.', mapLabel: 'Interactive collection map for Bogotá, Soacha and Chía.' },
+      map: { approximateBoundary: 'Official IGAC/DIVIPOLA municipal boundaries; EPSG:9377 source reprojected for Leaflet.', boundaryUnavailable: 'The regional outline could not be loaded.', mapLabel: 'Interactive collection map for Bogotá, Soacha and Chía.' },
       home: {
         region: 'Bogotá · Soacha · Chía',
         subtitle: 'For households and families',
