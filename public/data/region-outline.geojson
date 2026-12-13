@@ -1,0 +1,25 @@
+{
+  "type": "FeatureCollection",
+  "name": "cobertura_bogota_soacha_chia_esquematica",
+  "metadata": {
+    "title": "Cobertura regional aproximada",
+    "notice": "Geometría esquemática de demostración. No representa límites administrativos oficiales ni sustituye cartografía catastral."
+  },
+  "features": [{
+    "type": "Feature",
+    "properties": {
+      "name": "Cobertura aproximada Bogotá–Soacha–Chía",
+      "official_boundary": false
+    },
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [[
+        [-74.255, 4.455], [-74.220, 4.475], [-74.178, 4.520], [-74.162, 4.585],
+        [-74.182, 4.650], [-74.225, 4.710], [-74.196, 4.770], [-74.163, 4.820],
+        [-74.112, 4.865], [-74.060, 4.905], [-74.005, 4.890], [-73.970, 4.845],
+        [-73.958, 4.790], [-73.976, 4.725], [-74.000, 4.660], [-74.023, 4.595],
+        [-74.070, 4.535], [-74.125, 4.490], [-74.190, 4.460], [-74.255, 4.455]
+      ]]
+    }
+  }]
+}

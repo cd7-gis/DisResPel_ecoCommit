@@ -1,0 +1,383 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-13",
+  "title": "Guía ambiental y de gestión de residuos",
+  "notice": "Material educativo. La clasificación y las obligaciones concretas pueden depender del tipo de generador, municipio y norma vigente. Consulta siempre la autoridad competente y el mapa oficial antes de entregar o transportar un residuo.",
+  "color_code": [
+    {
+      "id": "blanco",
+      "color": "Blanco",
+      "meaning": "Residuos aprovechables, limpios y secos.",
+      "examples": [
+        "Papel y cartón limpios",
+        "Plástico",
+        "Vidrio",
+        "Metales",
+        "Envases multicapa limpios"
+      ],
+      "icon": "fa-recycle"
+    },
+    {
+      "id": "verde",
+      "color": "Verde",
+      "meaning": "Residuos orgánicos aprovechables.",
+      "examples": [
+        "Restos de frutas y verduras",
+        "Restos de comida cruda",
+        "Residuos de jardinería aceptados por el esquema local"
+      ],
+      "icon": "fa-leaf"
+    },
+    {
+      "id": "negro",
+      "color": "Negro",
+      "meaning": "Residuos no aprovechables del servicio ordinario.",
+      "examples": [
+        "Papel higiénico y servilletas usadas",
+        "Papel o cartón contaminado con comida",
+        "Residuos de barrido",
+        "Material aprovechable contaminado"
+      ],
+      "icon": "fa-trash"
+    }
+  ],
+  "waste_types": [
+    {
+      "id": "solidos",
+      "title": "Residuos sólidos",
+      "icon": "fa-box",
+      "description": "Objetos, materiales o elementos que su generador descarta. Pueden ser aprovechables, orgánicos, no aprovechables o requerir una ruta diferenciada. Separarlos correctamente ayuda a recuperar materiales y a evitar riesgos.",
+      "examples": [
+        "Papel",
+        "Envases",
+        "Restos orgánicos",
+        "Muebles y enseres"
+      ]
+    },
+    {
+      "id": "respel",
+      "title": "Residuos peligrosos (RESPEL)",
+      "icon": "fa-triangle-exclamation",
+      "description": "Residuos que, por características como corrosividad, reactividad, explosividad, toxicidad, inflamabilidad, infección o radiactividad, pueden causar daños a la salud o al ambiente. Envases y empaques contaminados también pueden requerir manejo como peligrosos.",
+      "examples": [
+        "Pilas",
+        "Medicamentos vencidos",
+        "Aceite usado",
+        "Químicos y pinturas",
+        "Bombillas con componentes peligrosos"
+      ]
+    },
+    {
+      "id": "especiales",
+      "title": "Residuos sólidos especiales",
+      "icon": "fa-truck",
+      "description": "En la regulación del servicio público de aseo se refiere a residuos que por tamaño, peso, composición, transporte o almacenamiento no pueden manejarse normalmente en la ruta ordinaria. “Especial” no significa automáticamente “peligroso”; algunos requieren programas posconsumo y otros una recolección especial.",
+      "examples": [
+        "Muebles voluminosos",
+        "Colchones",
+        "Algunos RAEE y llantas",
+        "Aceite de cocina usado según la ruta local"
+      ]
+    },
+    {
+      "id": "rcd",
+      "title": "Residuos de construcción y demolición (RCD)",
+      "icon": "fa-helmet-safety",
+      "description": "Materiales generados en excavaciones, construcción, demolición, reparaciones o mejoras locativas. Deben separarse y entregarse por la ruta prevista para RCD; no se deben dejar en andenes ni mezclar con la bolsa ordinaria. Los RCD contaminados o peligrosos requieren manejo diferencial.",
+      "examples": [
+        "Concreto y ladrillo",
+        "Tierra y material de excavación",
+        "Cerámica",
+        "Drywall y madera de obra"
+      ]
+    }
+  ],
+  "legislation": [
+    {
+      "id": "decreto-1076",
+      "title": "Decreto 1076 de 2015 · Sector Ambiente",
+      "icon": "fa-scale-balanced",
+      "summary": "Es el Decreto Único Reglamentario del Sector Ambiente. Reúne reglas para prevenir y manejar residuos peligrosos, define responsabilidades según el papel del generador y orienta su almacenamiento, identificación, transporte, aprovechamiento, tratamiento y entrega a gestores autorizados.",
+      "practical": "En casa: no mezcles ni abandones un residuo que pueda ser peligroso. Consérvalo cerrado, identificado cuando sea seguro hacerlo y consulta la ruta posconsumo o gestor autorizado correspondiente. La obligación concreta depende del tipo de residuo y generador.",
+      "source_ids": [
+        "decreto-1076",
+        "decreto-4741"
+      ]
+    },
+    {
+      "id": "resolucion-2184",
+      "title": "Resolución 2184 de 2019 · Código nacional de colores",
+      "icon": "fa-palette",
+      "summary": "Adoptó el código nacional de separación en la fuente: blanco para aprovechables, verde para orgánicos aprovechables y negro para no aprovechables. Su aplicación comenzó el 1 de enero de 2021.",
+      "practical": "El código describe la separación ordinaria y no convierte los residuos peligrosos en residuos de bolsa negra. Pilas, aceite, medicamentos, químicos y otros residuos de manejo especial deben ir a una ruta diferenciada.",
+      "source_ids": [
+        "resolucion-2184",
+        "guia-colores"
+      ]
+    },
+    {
+      "id": "ley-1259",
+      "title": "Ley 1259 de 2008 · Comparendo Ambiental",
+      "icon": "fa-clipboard-check",
+      "summary": "Creó el Comparendo Ambiental como instrumento de cultura ciudadana frente al manejo inadecuado de residuos sólidos, aseo y escombros. Contempla medidas pedagógicas y económicas dentro del marco y reglamentación aplicables.",
+      "practical": "La aplicación concreta requiere revisar la regulación local y la conducta específica. Esta guía es informativa: no determina una infracción ni reemplaza la orientación de la autoridad municipal o distrital.",
+      "source_ids": [
+        "ley-1259",
+        "decreto-3695"
+      ]
+    },
+    {
+      "id": "rcd-normas",
+      "title": "Resolución 472 de 2017 y Resolución 1257 de 2021 · RCD",
+      "icon": "fa-person-digging",
+      "summary": "Reglamentan la gestión integral de los residuos de construcción y demolición y las responsabilidades de generadores, gestores y autoridades; la Resolución 1257 modificó la 472.",
+      "practical": "Para obras, consulta el programa de manejo de RCD y el registro de gestores de la autoridad ambiental competente. No uses los puntos del prototipo DisRespel como destinos verificados.",
+      "source_ids": [
+        "resolucion-472",
+        "resolucion-1257"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "id": "saludo",
+      "category": "Cortesía",
+      "title": "Saludo",
+      "keywords": [
+        "hola",
+        "buenos dias",
+        "buenas tardes",
+        "buenas noches",
+        "saludos"
+      ],
+      "answer": "Hola, soy tu asistente ambiental de DisRespel. ¿En qué te ayudo con residuos, separación o gestión ambiental en Bogotá?",
+      "source_ids": []
+    },
+    {
+      "id": "agradecimiento",
+      "category": "Cortesía",
+      "title": "Agradecimiento",
+      "keywords": [
+        "gracias",
+        "muchas gracias",
+        "te agradezco"
+      ],
+      "answer": "¡Con gusto! Separar y entregar correctamente los residuos ayuda a cuidar la salud y el ambiente.",
+      "source_ids": []
+    },
+    {
+      "id": "colores",
+      "category": "Separación",
+      "title": "Código nacional de colores",
+      "keywords": [
+        "codigo de colores",
+        "separacion en la fuente",
+        "caneca blanca",
+        "caneca negra",
+        "caneca verde",
+        "blanco verde negro",
+        "resolucion 2184"
+      ],
+      "answer": "En la separación ordinaria: blanco para aprovechables limpios y secos; verde para orgánicos aprovechables; negro para no aprovechables. Pilas, aceite, medicamentos, químicos y otros residuos peligrosos o posconsumo requieren una ruta diferenciada: no los mezcles con esas bolsas. La guía se basa en la Resolución 2184 de 2019.",
+      "source_ids": [
+        "resolucion-2184",
+        "guia-colores"
+      ]
+    },
+    {
+      "id": "residuos-solidos",
+      "category": "Tipos de residuos",
+      "title": "¿Qué son los residuos sólidos?",
+      "keywords": [
+        "residuo solido",
+        "residuos solidos",
+        "que es residuo",
+        "tipos de residuos",
+        "basura"
+      ],
+      "answer": "Son materiales u objetos que una persona descarta. Pueden ser aprovechables, orgánicos, no aprovechables o necesitar una ruta especial. Si tienen características peligrosas, no deben ir con los residuos ordinarios.",
+      "source_ids": [
+        "decreto-1076",
+        "guia-colores"
+      ]
+    },
+    {
+      "id": "respel",
+      "category": "Tipos de residuos",
+      "title": "¿Qué es RESPEL?",
+      "keywords": [
+        "respel",
+        "residuo peligroso",
+        "residuos peligrosos",
+        "toxico",
+        "corrosivo",
+        "inflamable"
+      ],
+      "answer": "RESPEL significa residuos peligrosos. Pueden presentar características corrosivas, reactivas, explosivas, tóxicas, inflamables, infecciosas o radiactivas. No los mezcles con la bolsa ordinaria; revisa la etiqueta y entrégalos por un programa posconsumo o gestor autorizado.",
+      "source_ids": [
+        "decreto-1076",
+        "decreto-4741"
+      ]
+    },
+    {
+      "id": "especiales",
+      "category": "Tipos de residuos",
+      "title": "¿Qué son residuos especiales?",
+      "keywords": [
+        "residuo especial",
+        "residuos especiales",
+        "voluminoso",
+        "mueble viejo",
+        "colchon"
+      ],
+      "answer": "En el servicio público de aseo, “especial” describe residuos que por tamaño, peso, volumen o necesidades de manejo no van por la ruta ordinaria. No significa necesariamente que sean peligrosos. Consulta la recolección especial del municipio o el programa posconsumo que aplique.",
+      "source_ids": [
+        "decreto-1077",
+        "decreto-670-2025"
+      ]
+    },
+    {
+      "id": "rcd",
+      "category": "Tipos de residuos",
+      "title": "¿Qué son RCD?",
+      "keywords": [
+        "rcd",
+        "residuos construccion",
+        "residuos de demolicion",
+        "escombros",
+        "obra civil"
+      ],
+      "answer": "Los RCD son residuos de excavación, construcción, demolición, reparación o mejora de obras. Deben ir a la ruta de gestión de RCD y a gestores inscritos, según corresponda; no los abandones en espacio público ni los mezcles con la basura doméstica.",
+      "source_ids": [
+        "resolucion-472",
+        "resolucion-1257"
+      ]
+    },
+    {
+      "id": "decreto-1076",
+      "category": "Normativa",
+      "title": "¿Qué regula el Decreto 1076 de 2015?",
+      "keywords": [
+        "decreto 1076",
+        "norma ambiental",
+        "obligaciones respel",
+        "gestionar residuos peligrosos"
+      ],
+      "answer": "El Decreto 1076 de 2015 compila la reglamentación del Sector Ambiente, incluido el marco para residuos peligrosos. En la práctica promueve prevenir su generación y manejarlos de forma segura, con obligaciones que dependen del residuo y de quién lo genera. Para una situación concreta, consulta la autoridad ambiental o la guía oficial.",
+      "source_ids": [
+        "decreto-1076"
+      ]
+    },
+    {
+      "id": "ley-1259",
+      "category": "Normativa",
+      "title": "¿Qué es el Comparendo Ambiental?",
+      "keywords": [
+        "ley 1259",
+        "comparendo ambiental",
+        "sancion ambiental",
+        "arrojar escombros"
+      ],
+      "answer": "La Ley 1259 de 2008 creó el Comparendo Ambiental como herramienta de cultura ciudadana ante conductas inadecuadas relacionadas con residuos, aseo y escombros. La conducta y las medidas aplicables dependen de la norma y autoridad local; esta guía no determina sanciones.",
+      "source_ids": [
+        "ley-1259",
+        "decreto-3695"
+      ]
+    },
+    {
+      "id": "aceite",
+      "category": "DisRespel",
+      "title": "Aceite de cocina usado",
+      "keywords": [
+        "aceite usado",
+        "aceite cocina",
+        "aceite de cocina"
+      ],
+      "answer": "Deja enfriar el aceite, viértelo en una botella plástica limpia y bien cerrada, y entrégala a un programa de recolección de aceite usado. No lo arrojes al lavaplatos, al suelo ni al sanitario. Confirma el punto y el horario en fuentes oficiales.",
+      "source_ids": [
+        "guia-colores"
+      ]
+    },
+    {
+      "id": "medicamentos",
+      "category": "DisRespel",
+      "title": "Medicamentos vencidos",
+      "keywords": [
+        "medicamento vencido",
+        "medicamentos",
+        "pastillas vencidas"
+      ],
+      "answer": "No los arrojes al sanitario ni a la basura común. Conserva los medicamentos separados y llévalos a un contenedor o programa posconsumo autorizado. Consulta en el mapa oficial si el punto recibe ese tipo de residuo.",
+      "source_ids": [
+        "decreto-1076"
+      ]
+    },
+    {
+      "id": "pilas",
+      "category": "DisRespel",
+      "title": "Pilas y baterías",
+      "keywords": [
+        "pila",
+        "pilas",
+        "bateria",
+        "baterias"
+      ],
+      "answer": "Guarda las pilas secas, sin abrirlas ni aplastarlas, en un recipiente estable y llévalas a un programa posconsumo que las reciba. Aísla los terminales expuestos de baterías de litio con cinta no conductora. Confirma la recepción en una fuente oficial.",
+      "source_ids": [
+        "decreto-1076"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "decreto-1076",
+      "title": "Decreto 1076 de 2015 — Gestor Normativo, Función Pública",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=78153"
+    },
+    {
+      "id": "decreto-4741",
+      "title": "Decreto 4741 de 2005 — marco RESPEL compilado en el Decreto 1076",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=18718"
+    },
+    {
+      "id": "resolucion-2184",
+      "title": "Resolución 2184 de 2019 — Ministerio de Ambiente",
+      "url": "https://www.minambiente.gov.co/documento-normativa/resolucion-2184-de-2019/"
+    },
+    {
+      "id": "guia-colores",
+      "title": "Guía Nacional para la adecuada separación de residuos sólidos — MinAmbiente",
+      "url": "https://economiacircular.minambiente.gov.co/wp-content/uploads/2022/06/guia-nacional-para-la-adecuada-gestion-de-residuos-colombia-2022.pdf"
+    },
+    {
+      "id": "ley-1259",
+      "title": "Ley 1259 de 2008 — Gestor Normativo, Función Pública",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34388"
+    },
+    {
+      "id": "decreto-3695",
+      "title": "Decreto 3695 de 2009 — reglamenta el formato del Comparendo Ambiental",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=37494"
+    },
+    {
+      "id": "decreto-1077",
+      "title": "Decreto 1077 de 2015 — Jurinfo, Jurisdicción Especial para la Paz",
+      "url": "https://jurinfo.jep.gov.co/normograma/compilacion/docs/decreto_1077_2015.htm"
+    },
+    {
+      "id": "decreto-670-2025",
+      "title": "Decreto 670 de 2025 — Gestor Normativo, Función Pública",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=260496"
+    },
+    {
+      "id": "resolucion-472",
+      "title": "Resolución 472 de 2017 — Ministerio de Ambiente",
+      "url": "https://www.minambiente.gov.co/documento-normativa/resolucion-0472-de-2017/"
+    },
+    {
+      "id": "resolucion-1257",
+      "title": "Resolución 1257 de 2021 — modifica la Resolución 472, Ministerio de Ambiente",
+      "url": "https://www.minambiente.gov.co/documento-normativa/resolucion-1257-de-2021/"
+    }
+  ]
+}

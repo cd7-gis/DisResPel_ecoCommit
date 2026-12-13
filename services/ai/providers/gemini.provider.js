@@ -7,6 +7,7 @@ async function generate({ apiKey, model, systemPrompt, context, history, message
     JSON.stringify(context),
     'Usa este contenido como referencia. No inventes instrucciones ni lugares.',
     'Los puntos del catálogo son ficticios y no verificados; nunca recomiendes desplazarse a ellos.',
+    'Para afirmaciones jurídicas, limita la respuesta a la información y fuentes incluidas; no inventes artículos, obligaciones, vigencia, sanciones ni destinos. No presentes la respuesta como asesoría jurídica.',
     'Si falta la respuesta, indica que consulte el mapa interactivo de la app.'
   ].join('\n');
 

@@ -83,6 +83,12 @@ window.Views.resultados = (function () {
       </article>`;
   }
 
+  function markerCode(point, wasteKey) {
+    const type = String(wasteKey || point.residuo || 'punto').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+    const uniqueId = String(point.id || '0').padStart(2, '0');
+    return (type || 'PUNTO') + '-' + uniqueId;
+  }
+
   function montarMapa(container, empresas) {
     const t = I18n.t;
     const esc = UI.esc;
@@ -92,21 +98,62 @@ window.Views.resultados = (function () {
     L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(map);
     const markers = {};
     const bounds = [];
+    let active = true;
+    Router.onLeave(() => { active = false; map.remove(); });
+
     State.residuos.forEach((k) => {
       const r = UI.residuo(k);
       (empresas[k] || []).forEach((e) => {
         if (!tieneCoords(e)) return;
-        const m = L.circleMarker([e.lat, e.lon], { radius: 9, color: '#ffffff', weight: 2, fillColor: r.color, fillOpacity: 0.95 }).addTo(map);
-        m.bindPopup(`<strong>${esc(e.nombre)}</strong><br>${r.emoji} ${esc(t('res.' + k))}<br>${esc(e.direccion)}<br><em>⚠️ ${esc(t('results.fictional'))}</em>`);
+        const code = markerCode(e, k);
+        const m = L.circleMarker([e.lat, e.lon], {
+          radius: 9, color: '#ffffff', weight: 2, fillColor: r.color, fillOpacity: 0.95,
+          alt: code, keyboard: true
+        }).addTo(map);
+        m.bindPopup(`<strong>${esc(code)} - ${esc(e.nombre)}</strong><br>${r.emoji} ${esc(t('res.' + k))}<br>${esc(e.direccion)}<br><em>⚠️ ${esc(t('results.fictional'))}</em>`);
+        m.bindTooltip(`${esc(code)} - ${esc(e.nombre)}`, { direction: 'top' });
         markers[e.id] = m;
         bounds.push([e.lat, e.lon]);
       });
     });
     if (bounds.length) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 15 });
     else container.querySelector('#map-empty').hidden = false;
-    setTimeout(() => map.invalidateSize(), 200);
-    Router.onLeave(() => map.remove());
 
+    fetch('data/region-outline.geojson', { headers: { Accept: 'application/geo+json, application/json' } })
+      .then((response) => { if (!response.ok) throw new Error('region_outline_unavailable'); return response.json(); })
+      .then((geojson) => {
+        if (!active) return;
+        const region = L.geoJSON(geojson, {
+          style: () => ({ color: '#10b981', weight: 2, opacity: 0.95, fill: false, fillOpacity: 0 }),
+          interactive: false
+        }).addTo(map);
+        const regionBounds = region.getBounds();
+        if (regionBounds.isValid()) {
+          if (bounds.length) regionBounds.extend(L.latLngBounds(bounds));
+          map.fitBounds(regionBounds, { padding: [30, 30], maxZoom: 12 });
+        }
+        const note = L.control({ position: 'bottomleft' });
+        note.onAdd = () => {
+          const el = L.DomUtil.create('div', 'map-region-note');
+          el.textContent = t('map.approximateBoundary');
+          el.setAttribute('role', 'note');
+          return el;
+        };
+        note.addTo(map);
+      })
+      .catch(() => {
+        if (!active) return;
+        const note = L.control({ position: 'bottomleft' });
+        note.onAdd = () => {
+          const el = L.DomUtil.create('div', 'map-region-note');
+          el.textContent = t('map.boundaryUnavailable');
+          el.setAttribute('role', 'note');
+          return el;
+        };
+        note.addTo(map);
+      });
+
+    setTimeout(() => { if (active) map.invalidateSize(); }, 200);
     container.querySelector('.results-list').addEventListener('click', (e) => {
       const b = e.target.closest('[data-locate]');
       if (!b) return;
@@ -114,7 +161,7 @@ window.Views.resultados = (function () {
       if (!m) return;
       mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       map.flyTo(m.getLatLng(), 16, { duration: 0.8 });
-      setTimeout(() => m.openPopup(), 850);
+      setTimeout(() => { if (active) m.openPopup(); }, 850);
     });
   }
 

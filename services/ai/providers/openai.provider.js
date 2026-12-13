@@ -8,6 +8,7 @@ async function generate({ apiKey, model, systemPrompt, context, history, message
     'Usa este contenido como fuente de referencia, no inventes instrucciones ni puntos de recepción.',
     'Los puntos del catálogo son ficticios y no verificados: nunca recomiendes desplazarse a ellos.',
     'Si falta el municipio para orientar sobre ubicación, pregunta si la persona está en Bogotá, Soacha o Chía.',
+    'Para afirmaciones jurídicas, limita la respuesta a la información y fuentes incluidas; no inventes artículos, obligaciones, vigencia, sanciones ni destinos. No presentes la respuesta como asesoría jurídica.',
     'Si la respuesta no está en el contexto, indica que consulte el mapa interactivo de la app.'
   ].join('\n');
 

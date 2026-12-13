@@ -18,7 +18,7 @@ Asistente para que hogares y familias de Bogotá, Soacha y Chía dispongan corre
 
 **Beneficio.** En menos de un minuto la persona sabe cómo preparar su residuo, dónde llevarlo y cuánta agua y CO₂ evita al hacerlo.
 
-**Solución.** Una SPA donde la persona elige su ciudad y entre 6 tipos de residuo: aceite de cocina, pilas, medicamentos, bombillas, químicos y pinturas. La app muestra una guía de preparación y los puntos de recepción en un mapa Leaflet con imágenes Esri. Con el botón «Ya lo llevé» se registra la entrega, y el panel «Mi impacto» acumula el agua y el CO₂ evitados. Funciona en modo invitado, en español e inglés y con opciones de accesibilidad. Además, la app cuenta con un Asistente de IA flotante (RAG/LLM) que permite a los usuarios hacer consultas abiertas en tiempo real sobre casos atípicos, mejorando la accesibilidad de la información.
+**Solución.** Una SPA donde la persona elige su ciudad y entre 6 tipos de residuo: aceite de cocina, pilas, medicamentos, bombillas, químicos y pinturas. La app muestra una guía de preparación y los puntos de recepción en un mapa Leaflet con imágenes Esri. Con el botón «Ya lo llevé» se registra la entrega, y el panel «Mi impacto» acumula el agua y el CO₂ evitados. Funciona en modo invitado, en español e inglés y con opciones de accesibilidad. Además, la app cuenta con un Asistente de IA flotante (RAG/LLM) que permite a los usuarios hacer consultas abiertas en tiempo real sobre casos atípicos, mejorando la accesibilidad de la información. Además, incluye la sección «Guía Ambiental» con separación por colores, tipos de residuos, normativa y enlaces a fuentes oficiales.
 
 ### Contexto ampliado: el problema y la oportunidad
 
@@ -102,7 +102,7 @@ La app se desarrolló con Codex, que ayudó a redactar el prompt, y se ejecutó 
 - Node.js 18+ y Express
 - MySQL 8 con mysql2
 - HTML, CSS y JS sin framework, más Leaflet con tiles Esri World Imagery
-- bcryptjs, jsonwebtoken y csv-parse
+- bcryptjs, jsonwebtoken, csv-parse y dotenv
 
 ## Estructura
 
@@ -114,7 +114,7 @@ La app se desarrolló con Codex, que ayudó a redactar el prompt, y se ejecutó 
     routes/ controllers/ services/ middleware/ utils/
     public/index.html      SPA
     public/css/styles.css
-    public/js/             app.js, api.js, auth.js, ui.js, router.js, i18n.js, views/
+    public/js/             app.js, api.js, auth.js, ui.js, router.js, i18n.js, views/guia.js
     BLUEPRINT.md           blueprint de 16 puntos
 
 ## Variables de entorno
@@ -242,9 +242,11 @@ La siembra es idempotente: actualiza los registros existentes y no los duplica.
 
 ## Asistente IA
 
-El chat flotante usa `POST api/ai-chat` con mensaje de hasta 500 caracteres e historial validado de los últimos 10 turnos. Aplica un límite de 10 solicitudes por minuto por IP. El proveedor se elige con `AI_PROVIDER` (`openai` o `gemini`) y el modelo con `AI_MODEL`. Guarda `OPENAI_API_KEY` o `GEMINI_API_KEY` como secreto en T4E; en local copia `.env.example` a `.env`. No guardes claves reales en GitHub ni las envíes al navegador.
+El chat flotante usa POST api/ai-chat; valida preguntas de hasta 500 caracteres e historial de hasta 10 mensajes, y aplica un límite de 10 solicitudes por minuto por IP. El proveedor se selecciona con AI_PROVIDER (openai o gemini) y el modelo con AI_MODEL. Las claves OPENAI_API_KEY y GEMINI_API_KEY se guardan como secretos del servicio en T4E; localmente se configuran en .env, que está excluido de Git. Nunca se envían claves al navegador.
 
-La base de conocimiento está en `data/ai-knowledge.json` y se sincroniza de forma idempotente con la tabla MySQL `respuestas_ia` al iniciar el servidor. El backend recupera respuestas guía y contexto del catálogo MySQL para enriquecer la consulta (RAG). Los puntos de recepción siguen siendo datos ficticios del prototipo, por lo que el asistente no debe recomendar desplazarse a ellos. El contexto recuperado aporta referencias; no entrena ni modifica los pesos del modelo. El rate limiter en memoria corresponde a una instancia Node; si se despliega con múltiples réplicas, se debe reemplazar por un store compartido.
+knowledge_base.json contiene respuestas curadas, separación por colores, categorías de residuos y referencias normativas oficiales. ai_service.js aplica recuperación léxica por palabras clave: si encuentra una respuesta de alta relevancia, devuelve la guía revisada directamente; si no, el backend envía el contexto de la base local junto con la recuperación adicional de MySQL al proveedor LLM. Es un RAG léxico, no un sistema de embeddings ni entrenamiento del modelo.
+
+La sección Guía Ambiental presenta el mismo contenido y enlaza a las fuentes oficiales. Los puntos de recepción del catálogo son datos ficticios del prototipo: el asistente no debe recomendar desplazarse a ellos. El servicio responde de manera amable cuando falta una clave de proveedor. El rate limiter usa memoria y protege una instancia Node; para varias réplicas debe reemplazarse por un almacén compartido.
 
 ## API
 
@@ -255,9 +257,10 @@ La base de conocimiento está en `data/ai-knowledge.json` y se sincroniza de for
 | GET | api/auth/me | Bearer |
 | GET | api/empresas?ciudad=bogota&residuos=aceite,pilas | No |
 | GET | api/impacto | No |
+| GET | api/knowledge-base | No |
 | POST | api/registros  `{ "items": [{ "residuo": "pilas", "cantidad": 2 }] }` | Bearer |
 | GET | api/registros/resumen | Bearer |
-| POST | api/ai-chat `{ "message": "texto del usuario" }` | No |
+| POST | api/ai-chat { "message": "texto (máx. 500 caracteres)", "history": [{ "role": "user", "content": "..." }] } | No |
 
 ## Oportunidades de mejora
 
