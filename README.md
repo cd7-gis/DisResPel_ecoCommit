@@ -36,9 +36,8 @@ La mayoría de las familias no sabe cómo preparar estos residuos y, ante la fal
 
 **Uso de IA.**
 
-- **Codex:** se usó para redactar el prompt de la interfaz. Un prompt más claro y preciso redujo los errores y aprovechó mejor los tokens limitados de la hackatón.
-- **Think (asistente de IA de ThinkTogether):** generó el blueprint, el esquema MySQL, el backend Express y el frontend a partir de ese prompt.
-- El equipo revisó y validó todo el resultado. La app no usa IA en tiempo de ejecución.
+- **Uso de IA y MCP:** Utilizamos **Think4Ever** como plataforma central y conectamos **OpenAI Codex** vía MCP para la generación y mejora del código backend (Node.js/Express/MySQL) y frontend. Para garantizar la seguridad del usuario.
+ Implementamos un enfoque híbrido: la preparación de residuos peligrosos (químicos, medicamentos) se basa en reglas deterministas y fuentes oficiales para evitar alucinaciones del LLM, mientras que la IA (Codex) actuó como copiloto técnico para estructurar la lógica de impacto ambiental. El equipo revisó y validó todo el código generado.
 
 ### Cómo se construyó el prompt
 
