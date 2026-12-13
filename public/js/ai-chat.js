@@ -9,7 +9,8 @@
       send: 'Enviar',
       typing: 'Escribiendo…',
       requestError: 'No pude conectarme en este momento. Consulta la guía principal de DisRespel e inténtalo de nuevo.',
-      inputLabel: 'Tu pregunta'
+      inputLabel: 'Tu pregunta',
+      tooLong: 'La pregunta debe tener máximo 500 caracteres.'
     },
     en: {
       open: 'Open DisRespel assistant',
@@ -20,13 +21,14 @@
       send: 'Send',
       typing: 'Typing…',
       requestError: 'I could not connect right now. Check the main DisRespel guide and try again.',
-      inputLabel: 'Your question'
+      inputLabel: 'Your question',
+      tooLong: 'Your question must be 500 characters or fewer.'
     }
   };
 
   const root = document.createElement('div');
   root.id = 'ai-chat-widget';
-  root.innerHTML = '<button id="ai-chat-fab" type="button" aria-controls="ai-chat-panel" aria-expanded="false"><i class="fa-solid fa-comments" aria-hidden="true"></i><span class="ai-chat-sr-only" id="ai-chat-open-label"></span></button><section id="ai-chat-panel" role="dialog" aria-modal="false" aria-labelledby="ai-chat-title" hidden><header class="ai-chat-header"><div><span class="ai-chat-kicker">DisRespel</span><h2 id="ai-chat-title"></h2></div><button id="ai-chat-close" type="button" class="ai-chat-close" aria-label=""><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></header><div id="ai-chat-messages" class="ai-chat-messages" role="log" aria-live="polite" aria-relevant="additions text"></div><div id="ai-chat-typing" class="ai-chat-typing" role="status" aria-live="polite" hidden></div><form id="ai-chat-form" class="ai-chat-form"><label class="ai-chat-sr-only" id="ai-chat-input-label" for="ai-chat-input"></label><textarea id="ai-chat-input" rows="1" maxlength="1000" required></textarea><button id="ai-chat-send" type="submit"><span></span><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button></form></section>';
+  root.innerHTML = '<button id="ai-chat-fab" type="button" aria-controls="ai-chat-panel" aria-expanded="false"><i class="fa-solid fa-comments" aria-hidden="true"></i><span class="ai-chat-sr-only" id="ai-chat-open-label"></span></button><section id="ai-chat-panel" role="dialog" aria-modal="false" aria-labelledby="ai-chat-title" hidden><header class="ai-chat-header"><div><span class="ai-chat-kicker">DisRespel</span><h2 id="ai-chat-title"></h2></div><button id="ai-chat-close" type="button" class="ai-chat-close" aria-label=""><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></header><div id="ai-chat-messages" class="ai-chat-messages" role="log" aria-live="polite" aria-relevant="additions text"></div><div id="ai-chat-typing" class="ai-chat-typing" role="status" aria-live="polite" hidden></div><form id="ai-chat-form" class="ai-chat-form"><label class="ai-chat-sr-only" id="ai-chat-input-label" for="ai-chat-input"></label><textarea id="ai-chat-input" rows="1" maxlength="500" required></textarea><button id="ai-chat-send" type="submit"><span></span><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button></form></section>';
   document.body.appendChild(root);
 
   const fab = document.getElementById('ai-chat-fab');
@@ -34,9 +36,13 @@
   const closeButton = document.getElementById('ai-chat-close');
   const form = document.getElementById('ai-chat-form');
   const input = document.getElementById('ai-chat-input');
-  const messages = document.getElementById('ai-chat-messages');
+  const messagesNode = document.getElementById('ai-chat-messages');
   const typing = document.getElementById('ai-chat-typing');
   const sendButton = document.getElementById('ai-chat-send');
+
+  const messages = [];
+  let isLoading = false;
+  let error = '';
   let welcomed = false;
 
   function currentCopy() {
@@ -56,6 +62,10 @@
     fab.setAttribute('aria-label', t.open);
   }
 
+  function scrollToLatest() {
+    messagesNode.scrollTop = messagesNode.scrollHeight;
+  }
+
   function addMessage(kind, text) {
     const row = document.createElement('div');
     row.className = 'ai-chat-message ai-chat-message-' + kind;
@@ -63,8 +73,11 @@
     bubble.className = 'ai-chat-bubble';
     bubble.textContent = String(text || '');
     row.appendChild(bubble);
-    messages.appendChild(row);
-    messages.scrollTop = messages.scrollHeight;
+    messagesNode.appendChild(row);
+    if (kind === 'user' || kind === 'assistant') {
+      messages.push({ role: kind, content: String(text || '') });
+    }
+    scrollToLatest();
   }
 
   function openPanel() {
@@ -101,10 +114,20 @@
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
     const message = input.value.trim();
-    if (!message || sendButton.disabled) return;
+    if (isLoading || !message) return;
+    if (message.length > 500) {
+      addMessage('system', currentCopy().tooLong);
+      return;
+    }
 
+    const history = messages.slice(-10).map((item) => ({
+      role: item.role,
+      content: item.content
+    }));
     addMessage('user', message);
     input.value = '';
+    isLoading = true;
+    error = '';
     input.disabled = true;
     sendButton.disabled = true;
     typing.hidden = false;
@@ -114,14 +137,26 @@
       const response = await fetch('api/ai-chat', {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: message })
+        body: JSON.stringify({ message, history })
       });
-      const data = await response.json();
-      if (data && data.reply) addMessage('assistant', data.reply);
-      else throw new Error('empty_reply');
-    } catch (error) {
-      addMessage('assistant', currentCopy().requestError);
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        error = data.error || currentCopy().requestError;
+        addMessage('system', error);
+        return;
+      }
+      if (data && typeof data.reply === 'string' && data.reply.trim()) {
+        addMessage('assistant', data.reply);
+      } else {
+        error = currentCopy().requestError;
+        addMessage('system', error);
+      }
+    } catch (requestError) {
+      error = currentCopy().requestError;
+      addMessage('system', error);
     } finally {
+      isLoading = false;
       input.disabled = false;
       sendButton.disabled = false;
       typing.hidden = true;

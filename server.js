@@ -10,7 +10,8 @@ config.auth();
 
 const app = express();
 app.disable('x-powered-by');
-app.use(express.json({ limit: '100kb' }));
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '32kb' }));
 
 app.use('/api', routes);
 app.use('/api', notFound);

@@ -1,3 +1,4 @@
+require('dotenv').config();
 
 function required(name) {
   const value = process.env[name];

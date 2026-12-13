@@ -18,7 +18,7 @@ Asistente para que hogares y familias de Bogotá, Soacha y Chía dispongan corre
 
 **Beneficio.** En menos de un minuto la persona sabe cómo preparar su residuo, dónde llevarlo y cuánta agua y CO₂ evita al hacerlo.
 
-**Solución.** Una SPA donde la persona elige su ciudad y entre 6 tipos de residuo: aceite de cocina, pilas, medicamentos, bombillas, químicos y pinturas. La app muestra una guía de preparación y los puntos de recepción en un mapa Leaflet con imágenes Esri. Con el botón «Ya lo llevé» se registra la entrega, y el panel «Mi impacto» acumula el agua y el CO₂ evitados. Funciona en modo invitado, en español e inglés y con opciones de accesibilidad. Además, la app cuenta con un Asistente de IA flotante que permite a los usuarios hacer consultas abiertas en tiempo real.
+**Solución.** Una SPA donde la persona elige su ciudad y entre 6 tipos de residuo: aceite de cocina, pilas, medicamentos, bombillas, químicos y pinturas. La app muestra una guía de preparación y los puntos de recepción en un mapa Leaflet con imágenes Esri. Con el botón «Ya lo llevé» se registra la entrega, y el panel «Mi impacto» acumula el agua y el CO₂ evitados. Funciona en modo invitado, en español e inglés y con opciones de accesibilidad. Además, la app cuenta con un Asistente de IA flotante (RAG/LLM) que permite a los usuarios hacer consultas abiertas en tiempo real sobre casos atípicos, mejorando la accesibilidad de la información.
 
 ### Contexto ampliado: el problema y la oportunidad
 
@@ -34,7 +34,7 @@ La mayoría de las familias no sabe cómo preparar estos residuos y, ante la fal
 
 **El beneficio para el ciudadano.** Para las familias, la app reduce la fricción a cero. Saben exactamente qué hacer con su residuo, dónde llevarlo en su localidad o municipio y en qué horario. Además, al acumular su «Impacto ambiental» en la app, el ciudadano empodera su acción individual y comprueba, con estimaciones con fuente citada (litros de agua protegidos, kg de CO₂ evitados), que su esfuerzo en casa ayuda directamente a los ecosistemas de la región.
 
-**Uso de IA y MCP:** Utilizamos Think4Ever como plataforma central y conectamos OpenAI Codex vía MCP para la generación y mejora del código backend (Node.js/Express/MySQL) y frontend. Para garantizar la seguridad del usuario, implementamos un enfoque híbrido: la preparación de residuos peligrosos se basa en reglas deterministas y fuentes oficiales para evitar alucinaciones, complementado con un **Asistente de IA en tiempo de ejecución (integrado vía API)** que resuelve dudas en lenguaje natural sobre casos atípicos. El equipo revisó y validó todo el código generado.
+**Uso de IA y MCP:** Utilizamos Think4Ever como plataforma central y conectamos OpenAI Codex vía MCP para la generación y mejora del código. Para garantizar la seguridad del usuario, implementamos un enfoque híbrido: la preparación de residuos peligrosos se basa en reglas deterministas y fuentes oficiales para evitar alucinaciones, complementado con un **Asistente de IA en tiempo de ejecución (integrado vía API de OpenAI)** que resuelve dudas en lenguaje natural. El equipo revisó y validó todo el código generado, asegurando que la IA esté contenida por un System Prompt estricto.
 
 ### Cómo se construyó el prompt
 
@@ -124,10 +124,12 @@ La app se desarrolló con Codex, que ayudó a redactar el prompt, y se ejecutó 
 | DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME | Conexión MySQL |
 | PORT | Puerto HTTP |
 | JWT_SECRET | Clave para firmar las sesiones |
-| OPENAI_API_KEY | Clave privada de OpenAI; configúrala como secreto del servicio en T4E |
-| OPENAI_MODEL | Modelo de OpenAI (opcional; por defecto `gpt-4o-mini`) |
+| AI_PROVIDER | `openai` (predeterminado) o `gemini` |
+| AI_MODEL | Identificador del modelo; predeterminado `gpt-4o-mini` para OpenAI |
+| OPENAI_API_KEY | Clave privada para OpenAI; secreto del servicio T4E |
+| GEMINI_API_KEY | Clave privada para Gemini si se selecciona ese proveedor |
 
-Si falta alguna, el servidor no arranca y muestra el nombre de la variable que falta.
+Las credenciales son opcionales para que el servidor arranque; sin la clave correspondiente, el endpoint responde con un mensaje de configuración pendiente. En T4E guarda las claves como secretos del servicio. Nunca incluyas claves reales en `.env.example`, el frontend ni GitHub.
 
 ## Descarga del proyecto
 
@@ -174,7 +176,7 @@ El servidor siembra `empresas` e `impacto` al arrancar. Si un CSV no existe, el 
 
 ## Correr en local (Windows)
 
-Requisitos: Node.js 20.6 o superior (para `--env-file`) y MySQL 8 con el cliente `mysql` en el PATH.
+Requisitos: Node.js 18 o superior y MySQL 8 con el cliente `mysql` en el PATH.
 
 1. Coloca el código en la carpeta del proyecto:
 
@@ -240,9 +242,9 @@ La siembra es idempotente: actualiza los registros existentes y no los duplica.
 
 ## Asistente IA
 
-El chat flotante usa `POST api/ai-chat` y el SDK oficial de OpenAI. La clave `OPENAI_API_KEY` debe configurarse como secreto del servicio en T4E; no la guardes en GitHub. El modelo opcional se configura con `OPENAI_MODEL`.
+El chat flotante usa `POST api/ai-chat` con mensaje de hasta 500 caracteres e historial validado de los últimos 10 turnos. Aplica un límite de 10 solicitudes por minuto por IP. El proveedor se elige con `AI_PROVIDER` (`openai` o `gemini`) y el modelo con `AI_MODEL`. Guarda `OPENAI_API_KEY` o `GEMINI_API_KEY` como secreto en T4E; en local copia `.env.example` a `.env`. No guardes claves reales en GitHub ni las envíes al navegador.
 
-La base de conocimiento está en `data/ai-knowledge.json` y se sincroniza de forma idempotente con la tabla MySQL `respuestas_ia` al iniciar el servidor. El backend recupera respuestas guía y, cuando la consulta indica ciudad y residuo, contexto del catálogo MySQL. Los puntos de recepción siguen siendo datos ficticios del prototipo y el asistente debe advertirlo. Este contenido aporta contexto en cada consulta; no entrena ni modifica los pesos del modelo.
+La base de conocimiento está en `data/ai-knowledge.json` y se sincroniza de forma idempotente con la tabla MySQL `respuestas_ia` al iniciar el servidor. El backend recupera respuestas guía y contexto del catálogo MySQL para enriquecer la consulta (RAG). Los puntos de recepción siguen siendo datos ficticios del prototipo, por lo que el asistente no debe recomendar desplazarse a ellos. El contexto recuperado aporta referencias; no entrena ni modifica los pesos del modelo. El rate limiter en memoria corresponde a una instancia Node; si se despliega con múltiples réplicas, se debe reemplazar por un store compartido.
 
 ## API
 

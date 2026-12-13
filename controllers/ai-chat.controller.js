@@ -1,49 +1,73 @@
-const OpenAI = require('openai');
 const { buildContext } = require('../services/ai-knowledge.service');
+const { generateReply } = require('../services/ai/provider');
 
-const SYSTEM_PROMPT = 'Eres el asistente virtual de DisRespel Bogotá. Tu única función es responder dudas sobre cómo preparar y dónde disponer de residuos peligrosos (aceite, pilas, medicamentos, bombillas, químicos, pinturas) en Bogotá, Soacha y Chía. Responde de forma breve, clara y segura. Si no sabes algo, indica que el usuario consulte la guía principal.';
-const MAX_MESSAGE_LENGTH = 1000;
-const fallbackReply = 'No pude responder en este momento. Consulta la guía principal de DisRespel e inténtalo de nuevo más tarde.';
+const SYSTEM_PROMPT = 'Eres el asistente experto de DisRespel Bogotá. Tu única función es ayudar a los ciudadanos de Bogotá, Soacha y Chía a saber cómo preparar y dónde disponer de residuos peligrosos (aceite usado, pilas, medicamentos, bombillas, químicos, pinturas). Responde de forma breve, clara y empática. Si el usuario pregunta algo fuera de este tema, indícale amablemente que solo puedes ayudar con residuos peligrosos. Si no tienes la información exacta, dile que consulte el mapa interactivo de la app.';
+const PROVIDER_ERROR = 'El asistente está experimentando alta demanda. Por favor, intenta de nuevo en unos minutos.';
+const MAX_MESSAGE_LENGTH = 500;
+const MAX_HISTORY_MESSAGES = 10;
+const MAX_HISTORY_TOTAL_LENGTH = 4000;
+
+function validateHistory(history) {
+  if (history === undefined) return { valid: true, value: [] };
+  if (!Array.isArray(history) || history.length > MAX_HISTORY_MESSAGES) {
+    return { valid: false, value: [] };
+  }
+
+  const clean = [];
+  let totalLength = 0;
+  for (const item of history) {
+    if (!item || !['user', 'assistant'].includes(item.role) || typeof item.content !== 'string') {
+      return { valid: false, value: [] };
+    }
+    const content = item.content.trim();
+    if (!content || content.length > MAX_MESSAGE_LENGTH) {
+      return { valid: false, value: [] };
+    }
+    totalLength += content.length;
+    if (totalLength > MAX_HISTORY_TOTAL_LENGTH) return { valid: false, value: [] };
+    clean.push({ role: item.role, content });
+  }
+  return { valid: true, value: clean };
+}
 
 async function chat(req, res) {
   const message = req.body && typeof req.body.message === 'string' ? req.body.message.trim() : '';
+  const historyResult = validateHistory(req.body && req.body.history);
 
   if (!message || message.length > MAX_MESSAGE_LENGTH) {
-    return res.status(400).json({ reply: 'Escribe una pregunta de hasta 1.000 caracteres.' });
+    return res.status(400).json({ error: 'Escribe una pregunta de hasta 500 caracteres.' });
+  }
+  if (!historyResult.valid) {
+    return res.status(400).json({ error: 'El historial de la conversación no es válido.' });
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) {
-    return res.status(503).json({ reply: 'El asistente IA no está configurado todavía. Consulta la guía principal de DisRespel.' });
+  const providerName = String(process.env.AI_PROVIDER || 'openai').trim().toLowerCase();
+  const keyExists = providerName === 'gemini'
+    ? Boolean(process.env.GEMINI_API_KEY)
+    : Boolean(process.env.OPENAI_API_KEY);
+
+  if (!['openai', 'gemini'].includes(providerName)) {
+    return res.status(500).json({ error: 'El proveedor de IA configurado no es válido.' });
+  }
+  if (!keyExists) {
+    return res.status(503).json({ error: 'El asistente no está configurado todavía. Consulta la guía principal de DisRespel.' });
   }
 
   try {
     const context = await buildContext(message);
-    const client = new OpenAI({ apiKey, timeout: 20000, maxRetries: 1 });
-    const response = await client.responses.create({
-      model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
-      instructions: SYSTEM_PROMPT,
-      input: [
-        {
-          role: 'developer',
-          content: [{
-            type: 'input_text',
-            text: 'Contexto recuperado de la base de conocimiento de DisRespel (MySQL): ' + JSON.stringify(context) + '. Usa este contexto como referencia y no inventes instrucciones ni puntos. Los puntos del catálogo son ficticios y no verificados: nunca recomiendes viajar a ellos. Si falta el municipio para orientar sobre ubicación, pregunta si la persona está en Bogotá, Soacha o Chía. Si la respuesta no está en el contexto, invita a consultar la guía principal.'
-          }]
-        },
-        {
-          role: 'user',
-          content: [{ type: 'input_text', text: message }]
-        }
-      ],
-      max_output_tokens: 220,
-      store: false
+    const reply = await generateReply({
+      systemPrompt: SYSTEM_PROMPT,
+      context,
+      history: historyResult.value,
+      message
     });
-    const reply = typeof response.output_text === 'string' ? response.output_text.trim() : '';
-    return res.json({ reply: reply || fallbackReply });
+    return res.json({ reply });
   } catch (error) {
-    console.error('OpenAI chat request failed:', error.status || error.name || 'unknown_error');
-    return res.status(502).json({ reply: fallbackReply });
+    console.error('AI chat request failed:', error.status || error.code || error.name || 'unknown_error');
+    if (error.code === 'AI_PROVIDER_KEY_MISSING') {
+      return res.status(503).json({ error: 'El asistente no está configurado todavía. Consulta la guía principal de DisRespel.' });
+    }
+    return res.status(500).json({ error: PROVIDER_ERROR });
   }
 }
 
