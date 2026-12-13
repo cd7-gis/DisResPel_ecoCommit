@@ -44,18 +44,52 @@ window.EcoTips = (function () {
     }
   ];
 
+
+  const extraCards = [
+    {
+      image: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1200&q=80',
+      altEs: 'Bicicleta para movilizarse por la ciudad', altEn: 'Bicycle for getting around the city',
+      emoji: '🚲',
+      es: ['Movilidad Sostenible', 'Usa la bicicleta o camina para trayectos cortos. Reduce tu huella de carbono y mejora tu salud.'],
+      en: ['Sustainable mobility', 'Ride a bicycle or walk for short trips. Reduce your carbon footprint and support your health.']
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80',
+      altEs: 'Árboles nativos en un bosque', altEn: 'Native trees in a forest',
+      emoji: '🌱',
+      es: ['Siembra y Reforesta', 'Planta árboles nativos en tu hogar o únete a jornadas en los Cerros Orientales.'],
+      en: ['Plant and restore forests', 'Plant native trees at home or join restoration days in the Eastern Hills.']
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=80',
+      altEs: 'Ecosistema verde que representa la conservación de páramos y humedales', altEn: 'Green ecosystem representing páramo and wetland conservation',
+      emoji: '🏞️',
+      es: ['Apoya la Conservación', 'Únete a planes de conservación de páramos y humedales (Reserva Thomas van der Hammen).'],
+      en: ['Support conservation', 'Join conservation efforts for páramos and wetlands, including the Thomas van der Hammen reserve.']
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80',
+      altEs: 'Puesto de mercado con productos frescos locales', altEn: 'Market stall with fresh local produce',
+      emoji: '🧑‍🌾',
+      es: ['Consumo Local', 'Compra en mercados campesinos. Apoyas a productores locales y reduces el transporte.'],
+      en: ['Shop local', 'Buy from farmers’ markets. Support local producers and reduce transportation.']
+    }
+  ];
+
   function renderSection() {
     const en = I18n.getLang() === 'en';
     const esc = UI.esc;
     const title = en ? 'Everyday eco tips' : 'Consejos para el día a día';
-    const cardsHtml = cards.map((card) => {
+    const cardsHtml = cards.concat(extraCards).map((card) => {
       const content = en ? card.en : card.es;
       const source = content[3]
         ? '<a class="eco-tip-source" href="' + esc(content[3]) + '" target="_blank" rel="noopener noreferrer">' + esc(content[2]) + '</a>'
         : '';
       return '<article class="eco-tip-card">' +
         '<img class="eco-tip-image" src="' + esc(card.image) + '" alt="' + esc(en ? card.altEn : card.altEs) + '" loading="lazy" decoding="async">' +
-        '<div class="eco-tip-copy"><span class="eco-tip-icon"><i class="fa-solid ' + esc(card.icon) + '" aria-hidden="true"></i></span>' +
+        '<div class="eco-tip-copy">' + (card.emoji
+          ? '<span class="eco-tip-emoji" aria-hidden="true">' + esc(card.emoji) + '</span>'
+          : '<span class="eco-tip-icon"><i class="fa-solid ' + esc(card.icon) + '" aria-hidden="true"></i></span>') +
         '<h3>' + esc(content[0]) + '</h3><p>' + esc(content[1]) + '</p>' + source + '</div></article>';
     }).join('');
     return '<section class="card guide-section eco-tips-unified" aria-labelledby="eco-tips-heading">' +

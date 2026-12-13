@@ -99,9 +99,95 @@ window.Views.resultados = (function () {
     mapEl.setAttribute('aria-label', I18n.t('map.mapLabel'));
     L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(map);
     const markers = {};
+    const markerLayers = [];
     const bounds = [];
     let active = true;
+    let controlsAdded = false;
     Router.onLeave(() => { active = false; map.remove(); });
+
+    function addMapControls(boundaryLoaded) {
+      if (!active || controlsAdded) return;
+      controlsAdded = true;
+      const mapCard = mapEl.closest('.map-card');
+      let expandButton = null;
+      let fallbackExpanded = false;
+
+      function updateExpandButton() {
+        if (!expandButton) return;
+        const expanded = document.fullscreenElement === mapCard || mapCard.classList.contains('map-card-expanded');
+        const label = expanded ? 'Salir de pantalla ampliada' : 'Ampliar mapa a pantalla completa';
+        expandButton.setAttribute('aria-label', label);
+        expandButton.setAttribute('title', label);
+        expandButton.setAttribute('aria-pressed', String(expanded));
+        expandButton.innerHTML = '<i class="fa-solid ' + (expanded ? 'fa-compress' : 'fa-expand') + '" aria-hidden="true"></i><span class="sr-only">' + label + '</span>';
+      }
+
+      async function toggleMapSize() {
+        if (document.fullscreenElement === mapCard) {
+          await document.exitFullscreen().catch(() => {});
+        } else if (mapCard.classList.contains('map-card-expanded')) {
+          mapCard.classList.remove('map-card-expanded');
+          fallbackExpanded = false;
+        } else if (mapCard.requestFullscreen && !document.fullscreenElement) {
+          try {
+            await mapCard.requestFullscreen({ navigationUI: 'hide' });
+          } catch (error) {
+            fallbackExpanded = true;
+            mapCard.classList.add('map-card-expanded');
+          }
+        } else {
+          fallbackExpanded = true;
+          mapCard.classList.add('map-card-expanded');
+        }
+        updateExpandButton();
+        setTimeout(() => { if (active) map.invalidateSize(); }, 150);
+      }
+
+      const expand = L.control({ position: 'topright' });
+      expand.onAdd = () => {
+        const wrap = L.DomUtil.create('div', 'leaflet-bar map-expand-control');
+        expandButton = L.DomUtil.create('button', '', wrap);
+        expandButton.type = 'button';
+        expandButton.setAttribute('aria-label', 'Ampliar mapa a pantalla completa');
+        expandButton.setAttribute('title', 'Ampliar mapa a pantalla completa');
+        expandButton.innerHTML = '<i class="fa-solid fa-expand" aria-hidden="true"></i>';
+        L.DomEvent.disableClickPropagation(wrap);
+        L.DomEvent.on(expandButton, 'click', L.DomEvent.stop);
+        L.DomEvent.on(expandButton, 'click', toggleMapSize);
+        return wrap;
+      };
+      expand.addTo(map);
+      document.addEventListener('fullscreenchange', () => {
+        updateExpandButton();
+        setTimeout(() => { if (active) map.invalidateSize(); }, 100);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && fallbackExpanded) {
+          mapCard.classList.remove('map-card-expanded');
+          fallbackExpanded = false;
+          updateExpandButton();
+          setTimeout(() => { if (active) map.invalidateSize(); }, 100);
+        }
+      });
+
+      const credit = L.control({ position: 'bottomright' });
+      credit.onAdd = () => {
+        const el = L.DomUtil.create('div', 'map-creator-credit');
+        el.textContent = 'Creado por ecoCommit';
+        el.setAttribute('role', 'note');
+        return el;
+      };
+      credit.addTo(map);
+
+      const note = L.control({ position: 'bottomleft' });
+      note.onAdd = () => {
+        const el = L.DomUtil.create('div', 'map-region-note');
+        el.textContent = boundaryLoaded ? t('map.approximateBoundary') : t('map.boundaryUnavailable');
+        el.setAttribute('role', 'note');
+        return el;
+      };
+      note.addTo(map);
+    }
 
     State.residuos.forEach((k) => {
       const r = UI.residuo(k);
@@ -109,14 +195,16 @@ window.Views.resultados = (function () {
         if (!tieneCoords(e)) return;
         const code = markerCode(e, k);
         const m = L.circleMarker([e.lat, e.lon], {
+          pane: 'markerPane',
           radius: 9, color: '#ffffff', weight: 2, fillColor: r.color, fillOpacity: 0.95,
-          alt: code, keyboard: true
+          alt: code, keyboard: true, zIndexOffset: 1000
         }).addTo(map);
         const markerElement = m.getElement();
         if (markerElement) markerElement.setAttribute('aria-label', `${code} - ${e.nombre}`);
         m.bindPopup(`<strong>${esc(code)} - ${esc(e.nombre)}</strong><br>${r.emoji} ${esc(t('res.' + k))}<br>${esc(e.direccion)}<br><em>⚠️ ${esc(t('results.fictional'))}</em>`);
         m.bindTooltip(`${esc(code)} - ${esc(e.nombre)}`, { direction: 'top' });
         markers[e.id] = m;
+        markerLayers.push(m);
         bounds.push([e.lat, e.lon]);
       });
     });
@@ -131,30 +219,17 @@ window.Views.resultados = (function () {
           style: () => ({ color: '#10b981', weight: 2, opacity: 0.95, fill: false, fillOpacity: 0 }),
           interactive: false
         }).addTo(map);
+        markerLayers.forEach((marker) => marker.bringToFront());
         const regionBounds = region.getBounds();
         if (regionBounds.isValid()) {
           if (bounds.length) regionBounds.extend(L.latLngBounds(bounds));
           map.fitBounds(regionBounds, { padding: [30, 30], maxZoom: 12 });
         }
-        const note = L.control({ position: 'bottomleft' });
-        note.onAdd = () => {
-          const el = L.DomUtil.create('div', 'map-region-note');
-          el.textContent = t('map.approximateBoundary');
-          el.setAttribute('role', 'note');
-          return el;
-        };
-        note.addTo(map);
+        addMapControls(true);
       })
       .catch(() => {
         if (!active) return;
-        const note = L.control({ position: 'bottomleft' });
-        note.onAdd = () => {
-          const el = L.DomUtil.create('div', 'map-region-note');
-          el.textContent = t('map.boundaryUnavailable');
-          el.setAttribute('role', 'note');
-          return el;
-        };
-        note.addTo(map);
+        addMapControls(false);
       });
 
     setTimeout(() => { if (active) map.invalidateSize(); }, 200);
@@ -225,8 +300,21 @@ window.Views.resultados = (function () {
             </div>
             <div id="map" class="map" role="region" aria-label="${esc(t('results.map'))}"></div>
             <p class="map-empty" id="map-empty" hidden>${esc(t('results.mapEmpty'))}</p>
-            <div class="map-legend">
-              ${State.residuos.map((k) => `<span class="legend-item"><span class="legend-dot" style="background:${UI.residuo(k).color}"></span>${esc(t('res.' + k))}</span>`).join('')}
+            <div class="map-legend map-legend-panel" role="group" aria-label="Leyenda del mapa">
+              <div class="map-legend-section">
+                <strong>Contorno regional esquemático</strong>
+                <span class="map-legend-boundary"><i class="map-legend-line" aria-hidden="true"></i>Bogotá (Contorno)</span>
+                <span class="map-municipality-list">Soacha · Chía · Cota · Funza · Mosquera · Madrid · Cajicá · La Calera · Tenjo · Tabio · Zipaquirá</span>
+              </div>
+              <div class="map-legend-section">
+                <strong>Puntos de residuos</strong>
+                <div class="map-legend-residues">
+                  ${State.residuos.map((k) => {
+                    const residue = UI.residuo(k);
+                    return `<span class="map-legend-waste"><i style="background:${esc(residue.color)}" aria-hidden="true"></i>${esc(residue.emoji)} ${esc(t('res.' + k))}</span>`;
+                  }).join('')}
+                </div>
+              </div>
             </div>
           </div>
         </aside>

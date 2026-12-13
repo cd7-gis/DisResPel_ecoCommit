@@ -173,6 +173,23 @@ Se usó Codex como asistente para redactar este README y para generar el guion d
 
 ![README y guion de presentación con Codex](docs/capturas/herramientas-codex-guion.png)
 
+## Funcionalidades recientes
+
+- Login y registro muestran un aviso de bienvenida; el modo invitado informa que el progreso solo se guarda localmente.
+- **EcoTips** reúne diez tarjetas ilustradas, incluida movilidad sostenible, siembra, conservación y consumo local.
+- La leyenda Leaflet aparece debajo del mapa y muestra el contorno esquemático irregular de Bogotá, Soacha, Chía y municipios vecinos, junto con los residuos seleccionados. Un botón permite ampliar el mapa a pantalla completa. La atribución visible es **Creado por ecoCommit**. Los trazos son ilustrativos, no representan límites oficiales y no cubren los marcadores.
+
+## Requisitos y ejecución rápida
+
+Requisitos: Node.js 18 o superior, npm y una instancia MySQL disponible. En la raíz del proyecto:
+
+1. Ejecuta `npm install`.
+2. Copia `.env.example` como `.env` y configura `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` y `JWT_SECRET`.
+3. Para respuestas generativas, configura `AI_PROVIDER=gemini`, `AI_MODEL=gemini-3.5-flash-lite` y `GEMINI_API_KEY` en el entorno del servidor. Nunca publiques la clave ni la incluyas en el frontend.
+4. Ejecuta `npm run seed` si necesitas sembrar los datos de demostración y luego `npm start`.
+
+En Think4Ever, agrega `GEMINI_API_KEY` como secreto del servicio y reinícialo. El contorno GeoJSON es esquemático, no oficial. **Creado por ecoCommit.**
+
 ## Ejecución local
 
 1. Crear la base de datos y aplicar el esquema:

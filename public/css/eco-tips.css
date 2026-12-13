@@ -35,3 +35,37 @@
 .map-region-note { padding: .45rem .65rem; border: 1px solid rgba(16,35,26,.18); border-radius: .65rem; background: rgba(255,255,255,.96); color: #18382a; font: 600 .75rem/1.4 var(--font-sans); box-shadow: var(--shadow-sm); }
 @media (max-width: 620px) { .view-guia .eco-color-row { grid-template-columns: 1fr; } .view-guia .eco-tip-card { min-height: 295px; } }
 @media (prefers-reduced-motion:reduce) { .view-guia .eco-tip-card, .view-guia .eco-tip-image { transition: none; } }
+
+.view-guia .eco-tip-emoji { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(13,91,59,.78); color: #fff; font-size: 1.45rem; line-height: 1; backdrop-filter: blur(8px); }
+.map-legend-control, .map-creator-credit { padding: .55rem .7rem; border: 1px solid rgba(16,35,26,.18); border-radius: .7rem; background: rgba(255,255,255,.94); color: #18382a; box-shadow: 0 4px 14px rgba(0,0,0,.16); font: 600 .73rem/1.4 var(--font-sans); backdrop-filter: blur(10px); }
+.map-legend-control { display: grid; gap: .35rem; max-width: min(300px, 76vw); }
+.map-legend-control strong { color: #10231a; font-size: .78rem; }
+.map-legend-control hr { width: 100%; margin: .2rem 0; border: 0; border-top: 1px solid #d9e4dd; }
+.map-legend-boundary { display: flex; align-items: center; gap: .45rem; }
+.map-legend-line { width: 1.35rem; border-top: 2px solid #10b981; }
+.map-legend-waste { display: inline-flex; align-items: center; gap: .3rem; margin-right: .45rem; white-space: nowrap; }
+.map-legend-waste i { width: .55rem; height: .55rem; border: 1px solid white; border-radius: 50%; box-shadow: 0 0 0 1px #617568; }
+.map-creator-credit { font-size: .68rem; font-weight: 750; }
+[data-theme="dark"] .map-creator-credit { background: rgba(20,37,29,.94); color: #f1fff6; border-color: rgba(220,255,234,.3); }
+@media (max-width: 520px) { .map-legend-control { max-width: 72vw; padding: .45rem .55rem; font-size: .68rem; } }
+
+/* Leyenda ubicada en el flujo del documento, debajo del mapa. */
+.map-legend-panel { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .8rem 1.25rem; margin-top: .8rem; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: var(--shadow-sm); }
+.map-legend-section { display: grid; align-content: start; gap: .4rem; min-width: 0; }
+.map-legend-section > strong { color: var(--text); font-size: .82rem; }
+.map-legend-boundary { display: flex; align-items: center; gap: .45rem; color: var(--text-soft); font-size: .82rem; }
+.map-legend-line { flex: 0 0 1.35rem; border-top: 2px solid #10b981; }
+.map-municipality-list { color: var(--muted); font-size: .76rem; line-height: 1.5; }
+.map-legend-residues { display: flex; flex-wrap: wrap; gap: .4rem .7rem; }
+.map-legend-waste { display: inline-flex; align-items: center; gap: .3rem; color: var(--text-soft); font-size: .78rem; white-space: nowrap; }
+.map-legend-waste i { width: .55rem; height: .55rem; border: 1px solid var(--surface); border-radius: 50%; box-shadow: 0 0 0 1px var(--border-strong); }
+.map-expand-control button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; background: var(--surface); color: var(--text); font-size: 1rem; cursor: pointer; }
+.map-expand-control button:focus-visible { outline: 3px solid #0f7a4f; outline-offset: 1px; }
+.map-card:fullscreen, .map-card.map-card-expanded { position: fixed; inset: 0; z-index: 6000; display: flex; flex-direction: column; width: 100vw; height: 100vh; height: 100dvh; max-height: none; box-sizing: border-box; overflow: auto; margin: 0; padding: 1rem; border-radius: 0; background: var(--surface); }
+.map-card:fullscreen #map, .map-card.map-card-expanded #map { flex: 1 1 auto; height: auto !important; min-height: min(58vh, 420px); }
+.map-card:fullscreen .map-legend-panel, .map-card.map-card-expanded .map-legend-panel { flex: 0 0 auto; }
+@media (max-width: 650px) {
+  .map-legend-panel { grid-template-columns: 1fr; gap: .65rem; padding: .7rem; }
+  .map-card:fullscreen, .map-card.map-card-expanded { padding: .6rem; }
+  .map-card:fullscreen #map, .map-card.map-card-expanded #map { min-height: 48vh; }
+}

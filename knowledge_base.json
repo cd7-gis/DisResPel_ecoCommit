@@ -357,6 +357,57 @@
       "source_ids": [
         "decreto-1076"
       ]
+    },
+    {
+      "id": "movilidad-sostenible",
+      "category": "EcoTips",
+      "title": "Movilidad sostenible",
+      "keywords": [
+        "movilidad sostenible",
+        "bicicleta",
+        "caminar",
+        "huella de carbono"
+      ],
+      "answer": "Usa la bicicleta o camina para trayectos cortos. Reduce tu huella de carbono y mejora tu salud.",
+      "source_ids": []
+    },
+    {
+      "id": "siembra-reforesta",
+      "category": "EcoTips",
+      "title": "Siembra y reforesta",
+      "keywords": [
+        "siembra",
+        "reforesta",
+        "arboles nativos",
+        "cerros orientales"
+      ],
+      "answer": "Planta árboles nativos en tu hogar o únete a jornadas en los Cerros Orientales.",
+      "source_ids": []
+    },
+    {
+      "id": "conservacion-paramos-humedales",
+      "category": "EcoTips",
+      "title": "Apoya la conservación",
+      "keywords": [
+        "conservacion",
+        "paramos",
+        "humedales",
+        "thomas van der hammen"
+      ],
+      "answer": "Únete a planes de conservación de páramos y humedales (Reserva Thomas van der Hammen).",
+      "source_ids": []
+    },
+    {
+      "id": "consumo-local",
+      "category": "EcoTips",
+      "title": "Consumo local",
+      "keywords": [
+        "consumo local",
+        "mercados campesinos",
+        "productores locales"
+      ],
+      "answer": "Compra en mercados campesinos. Apoyas a productores locales y reduces el transporte.",
+      "source_ids": []
     }
   ],
   "sources": [
@@ -464,6 +515,28 @@
       "source_ids": [
         "decreto-1076"
       ]
+    }
+  ],
+  "ecotips_extra": [
+    {
+      "titulo": "Movilidad Sostenible",
+      "descripcion": "Usa la bicicleta o camina para trayectos cortos. Reduce tu huella de carbono y mejora tu salud.",
+      "icono": "🚲"
+    },
+    {
+      "titulo": "Siembra y Reforesta",
+      "descripcion": "Planta árboles nativos en tu hogar o únete a jornadas en los Cerros Orientales.",
+      "icono": "🌱"
+    },
+    {
+      "titulo": "Apoya la Conservación",
+      "descripcion": "Únete a planes de conservación de páramos y humedales (Reserva Thomas van der Hammen).",
+      "icono": "🏞️"
+    },
+    {
+      "titulo": "Consumo Local",
+      "descripcion": "Compra en mercados campesinos. Apoyas a productores locales y reduces el transporte.",
+      "icono": "🧑‍🌾"
     }
   ]
 }

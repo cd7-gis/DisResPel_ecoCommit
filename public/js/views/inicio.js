@@ -76,7 +76,12 @@ window.Views.inicio = (function () {
         if (input) input.focus();
         return;
       }
-      if (e.target.closest('#btn-guest') || e.target.closest('#btn-continue')) {
+      if (e.target.closest('#btn-guest')) {
+        UI.notify(I18n.t('auth.guestNotice'), 'info');
+        Router.go('residuos');
+        return;
+      }
+      if (e.target.closest('#btn-continue')) {
         Router.go('residuos');
         return;
       }
@@ -110,8 +115,9 @@ window.Views.inicio = (function () {
       const btn = form.querySelector('button[type="submit"]');
       UI.setBusy(btn, true, t('common.loading'));
       try {
-        const user = mode === 'register' ? await Auth.register(email, password) : await Auth.login(email, password);
-        UI.notify(t('auth.welcome', { email: user.email }), 'success');
+        if (mode === 'register') await Auth.register(email, password);
+        else await Auth.login(email, password);
+        UI.notify(t('auth.welcome'), 'success');
         Router.go('residuos');
       } catch (err) {
         UI.setBusy(btn, false);
