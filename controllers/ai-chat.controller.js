@@ -1,4 +1,5 @@
 const OpenAI = require('openai');
+const { buildContext } = require('../services/ai-knowledge.service');
 
 const SYSTEM_PROMPT = 'Eres el asistente virtual de DisRespel Bogotá. Tu única función es responder dudas sobre cómo preparar y dónde disponer de residuos peligrosos (aceite, pilas, medicamentos, bombillas, químicos, pinturas) en Bogotá, Soacha y Chía. Responde de forma breve, clara y segura. Si no sabes algo, indica que el usuario consulte la guía principal.';
 const MAX_MESSAGE_LENGTH = 1000;
@@ -17,11 +18,24 @@ async function chat(req, res) {
   }
 
   try {
+    const context = await buildContext(message);
     const client = new OpenAI({ apiKey, timeout: 20000, maxRetries: 1 });
     const response = await client.responses.create({
       model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
       instructions: SYSTEM_PROMPT,
-      input: message,
+      input: [
+        {
+          role: 'developer',
+          content: [{
+            type: 'input_text',
+            text: 'Contexto recuperado de la base de conocimiento de DisRespel (MySQL): ' + JSON.stringify(context) + '. Usa este contexto como referencia y no inventes instrucciones ni puntos. Los puntos del catálogo son ficticios y no verificados: nunca recomiendes viajar a ellos. Si falta el municipio para orientar sobre ubicación, pregunta si la persona está en Bogotá, Soacha o Chía. Si la respuesta no está en el contexto, invita a consultar la guía principal.'
+          }]
+        },
+        {
+          role: 'user',
+          content: [{ type: 'input_text', text: message }]
+        }
+      ],
       max_output_tokens: 220,
       store: false
     });

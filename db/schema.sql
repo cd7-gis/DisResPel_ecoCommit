@@ -39,3 +39,18 @@ CREATE TABLE IF NOT EXISTS registros (
   KEY idx_registros_usuario (usuario_id),
   CONSTRAINT fk_registros_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS respuestas_ia (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  codigo VARCHAR(80) NOT NULL,
+  categoria VARCHAR(60) NOT NULL,
+  palabras_clave JSON NOT NULL,
+  respuesta_es TEXT NOT NULL,
+  respuesta_en TEXT NOT NULL,
+  fuente VARCHAR(255) NULL,
+  activo TINYINT(1) NOT NULL DEFAULT 1,
+  actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_respuestas_ia_codigo (codigo),
+  KEY idx_respuestas_ia_categoria (categoria),
+  KEY idx_respuestas_ia_activo (activo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

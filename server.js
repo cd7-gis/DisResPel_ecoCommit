@@ -30,7 +30,7 @@ app.listen(port, () => {
   console.log('DisRespel Bogotá Región en ejecución');
   seed()
     .then((r) => {
-      console.log(`Siembra completada: empresas=${r.empresas} impacto=${r.impacto}`);
+      console.log(`Siembra completada: empresas=${r.empresas} impacto=${r.impacto} respuestas_ia=${r.respuestas}`);
       r.avisos.forEach((a) => console.log(`Aviso de siembra: ${a}`));
     })
     .catch((err) => console.error('Error al sembrar datos:', err.message));

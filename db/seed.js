@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { parse } = require('csv-parse/sync');
 const { query } = require('../db');
+const respuestasIa = require('../data/ai-knowledge.json');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -146,11 +147,41 @@ async function sembrarImpacto(avisos) {
   return total;
 }
 
+async function sembrarRespuestasIa() {
+  await query(`CREATE TABLE IF NOT EXISTS respuestas_ia (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codigo VARCHAR(80) NOT NULL,
+    categoria VARCHAR(60) NOT NULL,
+    palabras_clave JSON NOT NULL,
+    respuesta_es TEXT NOT NULL,
+    respuesta_en TEXT NOT NULL,
+    fuente VARCHAR(255) NULL,
+    activo TINYINT(1) NOT NULL DEFAULT 1,
+    actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_respuestas_ia_codigo (codigo),
+    KEY idx_respuestas_ia_categoria (categoria),
+    KEY idx_respuestas_ia_activo (activo)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+
+  for (const item of respuestasIa) {
+    await query(
+      `INSERT INTO respuestas_ia (codigo, categoria, palabras_clave, respuesta_es, respuesta_en, fuente, activo)
+       VALUES (?, ?, ?, ?, ?, ?, 1)
+       ON DUPLICATE KEY UPDATE categoria = VALUES(categoria), palabras_clave = VALUES(palabras_clave),
+       respuesta_es = VALUES(respuesta_es), respuesta_en = VALUES(respuesta_en), fuente = VALUES(fuente), activo = 1`,
+      [item.codigo, item.categoria, JSON.stringify(item.palabras_clave), item.respuesta_es, item.respuesta_en, item.fuente || null]
+    );
+  }
+
+  return respuestasIa.length;
+}
+
 async function seed() {
   const avisos = [];
   const empresas = await sembrarEmpresas(avisos);
   const impacto = await sembrarImpacto(avisos);
-  return { empresas, impacto, avisos };
+  const respuestas = await sembrarRespuestasIa();
+  return { empresas, impacto, respuestas, avisos };
 }
 
 module.exports = { seed };

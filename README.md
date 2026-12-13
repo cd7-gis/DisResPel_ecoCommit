@@ -127,6 +127,8 @@ La app se desarrolló con Codex, que ayudó a redactar el prompt, y se ejecutó 
 | DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME | Conexión MySQL |
 | PORT | Puerto HTTP |
 | JWT_SECRET | Clave para firmar las sesiones |
+| OPENAI_API_KEY | Clave privada de OpenAI; configúrala como secreto del servicio en T4E |
+| OPENAI_MODEL | Modelo de OpenAI (opcional; por defecto `gpt-4o-mini`) |
 
 Si falta alguna, el servidor no arranca y muestra el nombre de la variable que falta.
 
@@ -239,6 +241,12 @@ La siembra es idempotente: actualiza los registros existentes y no los duplica.
 - Reiniciar el servicio, o
 - ejecutar `npm run seed`.
 
+## Asistente IA
+
+El chat flotante usa `POST api/ai-chat` y el SDK oficial de OpenAI. La clave `OPENAI_API_KEY` debe configurarse como secreto del servicio en T4E; no la guardes en GitHub. El modelo opcional se configura con `OPENAI_MODEL`.
+
+La base de conocimiento está en `data/ai-knowledge.json` y se sincroniza de forma idempotente con la tabla MySQL `respuestas_ia` al iniciar el servidor. El backend recupera respuestas guía y, cuando la consulta indica ciudad y residuo, contexto del catálogo MySQL. Los puntos de recepción siguen siendo datos ficticios del prototipo y el asistente debe advertirlo. Este contenido aporta contexto en cada consulta; no entrena ni modifica los pesos del modelo.
+
 ## API
 
 | Método | Ruta | Auth |
@@ -250,6 +258,7 @@ La siembra es idempotente: actualiza los registros existentes y no los duplica.
 | GET | api/impacto | No |
 | POST | api/registros  `{ "items": [{ "residuo": "pilas", "cantidad": 2 }] }` | Bearer |
 | GET | api/registros/resumen | Bearer |
+| POST | api/ai-chat `{ "message": "texto del usuario" }` | No |
 
 ## Oportunidades de mejora
 
