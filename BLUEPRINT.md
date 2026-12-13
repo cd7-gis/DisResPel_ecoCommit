@@ -1,5 +1,5 @@
 
-# Blueprint — DisRespel Bogotá Región
+# Blueprint — DisResPel Bogotá Región
 
 > Prototipo de hackatón. No es un canal oficial de la Alcaldía de Bogotá ni de ninguna entidad pública. Verifica la información en la fuente oficial.
 

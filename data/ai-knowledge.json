@@ -12,7 +12,7 @@
     ],
     "respuesta_es": "Deja enfriar el aceite, cuélalo y guárdalo en una botella plástica bien tapada. No lo viertas por el desagüe ni lo mezcles con otros líquidos. Consulta los puntos disponibles en Resultados; los puntos del prototipo están marcados como ficticios y deben verificarse.",
     "respuesta_en": "Let the oil cool, strain it, and store it in a tightly closed plastic bottle. Do not pour it down the drain or mix it with other liquids. Check the Results section for collection points; prototype points are marked as fictional and must be verified.",
-    "fuente": "Guía de preparación de DisRespel; puntos de recepción del prototipo no verificados."
+    "fuente": "Guía de preparación de DisResPel; puntos de recepción del prototipo no verificados."
   },
   {
     "codigo": "pilas",
@@ -27,7 +27,7 @@
     ],
     "respuesta_es": "Guarda las pilas en un recipiente plástico seco. Cubre con cinta los polos de las pilas de litio y no las perfores ni las mezcles con la basura común. Consulta los puntos disponibles en Resultados; los puntos del prototipo están marcados como ficticios y deben verificarse.",
     "respuesta_en": "Store batteries in a dry plastic container. Cover the terminals of lithium batteries with tape. Do not puncture them or mix them with regular waste. Check Results for collection points; prototype points are marked as fictional and must be verified.",
-    "fuente": "Guía de preparación de DisRespel; puntos de recepción del prototipo no verificados."
+    "fuente": "Guía de preparación de DisResPel; puntos de recepción del prototipo no verificados."
   },
   {
     "codigo": "medicamentos",
@@ -44,7 +44,7 @@
     ],
     "respuesta_es": "Lleva los medicamentos vencidos en su empaque original, sin sacarlos del blíster. No los arrojes al inodoro ni al lavamanos. Separa cajas e insertos de papel para reciclar. Verifica el punto de recepción antes de desplazarte; los puntos del prototipo son ficticios.",
     "respuesta_en": "Take expired medicines in their original packaging and keep them in the blister pack. Do not flush them or pour them into a sink. Separate cardboard boxes and paper inserts for recycling. Verify the collection point before travelling; prototype points are fictional.",
-    "fuente": "Guía de preparación de DisRespel; puntos de recepción del prototipo no verificados."
+    "fuente": "Guía de preparación de DisResPel; puntos de recepción del prototipo no verificados."
   },
   {
     "codigo": "bombillas",
@@ -61,7 +61,7 @@
     ],
     "respuesta_es": "Envuelve las bombillas en papel o guárdalas en su caja para evitar que se rompan. Si se quiebra una fluorescente, ventila el lugar y recoge los restos con guantes. Consulta los puntos en Resultados y verifica su información antes de desplazarte.",
     "respuesta_en": "Wrap bulbs in paper or place them in their box to prevent breakage. If a fluorescent bulb breaks, ventilate the area and collect fragments with gloves. Check Results for collection points and verify their information before travelling.",
-    "fuente": "Guía de preparación de DisRespel; puntos de recepción del prototipo no verificados."
+    "fuente": "Guía de preparación de DisResPel; puntos de recepción del prototipo no verificados."
   },
   {
     "codigo": "quimicos",
@@ -78,7 +78,7 @@
     ],
     "respuesta_es": "Mantén los envases cerrados y con su etiqueta. No mezcles productos ni laves los recipientes en el lavaplatos; transpórtalos en posición vertical. Consulta la guía principal si tienes dudas sobre un producto específico.",
     "respuesta_en": "Keep containers closed and labelled. Do not mix products or rinse containers in the sink; transport them upright. Check the main guide if you have questions about a specific product.",
-    "fuente": "Guía de preparación de DisRespel."
+    "fuente": "Guía de preparación de DisResPel."
   },
   {
     "codigo": "pinturas",
@@ -93,7 +93,7 @@
     ],
     "respuesta_es": "Cierra bien las latas y no mezcles restos de pintura o solventes. Mantenlas lejos del calor y transpórtalas de pie. Consulta la guía principal y verifica el punto de recepción antes de desplazarte.",
     "respuesta_en": "Seal paint cans tightly and do not mix leftover paint or solvents. Keep them away from heat and transport them upright. Check the main guide and verify the collection point before travelling.",
-    "fuente": "Guía de preparación de DisRespel; puntos de recepción del prototipo no verificados."
+    "fuente": "Guía de preparación de DisResPel; puntos de recepción del prototipo no verificados."
   },
   {
     "codigo": "puntos_recepcion",
@@ -115,7 +115,7 @@
     ],
     "respuesta_es": "Selecciona tu ciudad y residuo para consultar Resultados y el mapa. Los puntos mostrados en este prototipo son datos ficticios, no están verificados y no deben tomarse como una recomendación de viaje. Confirma la información con la fuente oficial antes de desplazarte. Si no indicaste ciudad, dime si estás en Bogotá, Soacha o Chía.",
     "respuesta_en": "Choose your city and waste type to view Results and the map. Collection points in this prototype are fictional, unverified data and should not be treated as travel recommendations. Confirm details with an official source before travelling. If you have not specified a city, tell me whether you are in Bogotá, Soacha, or Chía.",
-    "fuente": "Aviso de prototipo del README de DisRespel."
+    "fuente": "Aviso de prototipo del README de DisResPel."
   },
   {
     "codigo": "alcance",
@@ -131,9 +131,9 @@
       "residuos",
       "alcance"
     ],
-    "respuesta_es": "DisRespel orienta a hogares de Bogotá, Soacha y Chía sobre aceite usado, pilas, medicamentos vencidos, bombillas, químicos y pinturas. Es un prototipo de hackatón, no un canal oficial de una entidad pública.",
-    "respuesta_en": "DisRespel guides households in Bogotá, Soacha, and Chía on used cooking oil, batteries, expired medicines, bulbs, chemicals, and paints. It is a hackathon prototype, not an official public agency channel.",
-    "fuente": "README de DisRespel."
+    "respuesta_es": "DisResPel orienta a hogares de Bogotá, Soacha y Chía sobre aceite usado, pilas, medicamentos vencidos, bombillas, químicos y pinturas. Es un prototipo de hackatón, no un canal oficial de una entidad pública.",
+    "respuesta_en": "DisResPel guides households in Bogotá, Soacha, and Chía on used cooking oil, batteries, expired medicines, bulbs, chemicals, and paints. It is a hackathon prototype, not an official public agency channel.",
+    "fuente": "README de DisResPel."
   },
   {
     "codigo": "impacto_estimado",
@@ -149,6 +149,6 @@
     ],
     "respuesta_es": "Las métricas de impacto de la aplicación son estimaciones basadas en factores de prototipo. Algunos valores no tienen fuente verificada. Consulta la pantalla Mi impacto y sus notas de fuente; no interpretes las cifras como mediciones directas.",
     "respuesta_en": "The app's impact metrics are estimates based on prototype factors. Some values do not have verified sources. Check the My Impact screen and its source notes; do not interpret the figures as direct measurements.",
-    "fuente": "README de DisRespel; los factores se identifican como estimaciones de prototipo."
+    "fuente": "README de DisResPel; los factores se identifican como estimaciones de prototipo."
   }
 ]

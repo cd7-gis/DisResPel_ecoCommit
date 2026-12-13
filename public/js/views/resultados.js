@@ -95,7 +95,7 @@ window.Views.resultados = (function () {
     const ciudad = UI.CIUDADES.find((c) => c.key === State.ciudad) || UI.CIUDADES[0];
     const mapEl = container.querySelector('#map');
     const map = L.map(mapEl, { scrollWheelZoom: false, keyboard: true }).setView(ciudad.center, ciudad.zoom);
-    mapEl.setAttribute('role', 'application');
+    mapEl.setAttribute('role', 'region');
     mapEl.setAttribute('aria-label', I18n.t('map.mapLabel'));
     L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(map);
     const markers = {};
@@ -112,6 +112,8 @@ window.Views.resultados = (function () {
           radius: 9, color: '#ffffff', weight: 2, fillColor: r.color, fillOpacity: 0.95,
           alt: code, keyboard: true
         }).addTo(map);
+        const markerElement = m.getElement();
+        if (markerElement) markerElement.setAttribute('aria-label', `${code} - ${e.nombre}`);
         m.bindPopup(`<strong>${esc(code)} - ${esc(e.nombre)}</strong><br>${r.emoji} ${esc(t('res.' + k))}<br>${esc(e.direccion)}<br><em>⚠️ ${esc(t('results.fictional'))}</em>`);
         m.bindTooltip(`${esc(code)} - ${esc(e.nombre)}`, { direction: 'top' });
         markers[e.id] = m;

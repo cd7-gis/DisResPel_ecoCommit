@@ -28,7 +28,7 @@ app.use((req, res, next) => {
 app.use(errorHandler);
 
 app.listen(port, () => {
-  console.log('DisRespel Bogotá Región en ejecución');
+  console.log('DisResPel Bogotá Región en ejecución');
   seed()
     .then((r) => {
       console.log(`Siembra completada: empresas=${r.empresas} impacto=${r.impacto} respuestas_ia=${r.respuestas}`);
