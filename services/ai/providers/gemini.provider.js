@@ -1,14 +1,23 @@
+const { GoogleGenAI } = require('@google/genai');
+
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+const MAX_OUTPUT_TOKENS = 320;
+
 async function generate({ apiKey, model, systemPrompt, context, history, message }) {
-  const modelName = model || 'gemini-3.8-flash';
-  const contextInstruction = [
+  if (!apiKey) {
+    const error = new Error('GEMINI_API_KEY is not configured.');
+    error.code = 'AI_PROVIDER_KEY_MISSING';
+    throw error;
+  }
+
+  const client = new GoogleGenAI({ apiKey });
+  const systemInstruction = [
     systemPrompt,
     '',
-    'Contexto de referencia recuperado de la base de conocimiento de DisRespel:',
+    'Contexto adicional de la aplicación para esta consulta (los puntos que aparecen aquí son ficticios y no verificados):',
     JSON.stringify(context),
-    'Usa este contenido como referencia. No inventes instrucciones ni lugares.',
-    'Los puntos del catálogo son ficticios y no verificados; nunca recomiendes desplazarse a ellos.',
-    'Para afirmaciones jurídicas, limita la respuesta a la información y fuentes incluidas; no inventes artículos, obligaciones, vigencia, sanciones ni destinos. No presentes la respuesta como asesoría jurídica.',
-    'Si falta la respuesta, indica que consulte el mapa interactivo de la app.'
+    '',
+    'Usa únicamente el contexto proporcionado. No inventes instrucciones, direcciones, horarios ni datos legales. Si la información no está en el contexto, dilo y sugiere revisar EcoTips.'
   ].join('\n');
 
   const contents = history.map((item) => ({
@@ -17,38 +26,17 @@ async function generate({ apiKey, model, systemPrompt, context, history, message
   }));
   contents.push({ role: 'user', parts: [{ text: message }] });
 
-  const response = await fetch(
-    'https://generativelanguage.googleapis.com/v1beta/models/' +
-      encodeURIComponent(modelName) +
-      ':generateContent',
-    {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-goog-api-key': apiKey
-      },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: contextInstruction }] },
-        contents,
-        generationConfig: { maxOutputTokens: 240, temperature: 0.3 }
-      }),
-      signal: AbortSignal.timeout(20000)
+  const response = await client.models.generateContent({
+    model: model || process.env.AI_MODEL || DEFAULT_MODEL,
+    contents,
+    config: {
+      systemInstruction,
+      maxOutputTokens: MAX_OUTPUT_TOKENS,
+      temperature: 0.25
     }
-  );
+  });
 
-  if (!response.ok) {
-    const error = new Error('Gemini provider returned HTTP ' + response.status);
-    error.status = response.status;
-    throw error;
-  }
-
-  const data = await response.json();
-  const reply = (data.candidates || [])
-    .flatMap((candidate) => (candidate.content && candidate.content.parts) || [])
-    .map((part) => part.text || '')
-    .join('')
-    .trim();
-
+  const reply = String(response.text || '').trim();
   if (!reply) throw new Error('AI_EMPTY_RESPONSE');
   return reply;
 }

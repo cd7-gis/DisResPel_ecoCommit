@@ -1175,3 +1175,51 @@ input:focus { outline: none; border-color: var(--primary); box-shadow: var(--rin
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+
+/* Acabado premium global: conserva los colores de marca y mejora profundidad/legibilidad. */
+:root {
+  --shadow: 0 10px 30px rgba(0,0,0,.10), 0 2px 8px rgba(16,35,26,.06);
+  --shadow-lg: 0 24px 58px rgba(6,30,20,.22);
+}
+body {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(22,163,74,.075), transparent 38rem),
+    radial-gradient(ellipse at 100% 35%, rgba(15,118,110,.055), transparent 34rem),
+    var(--bg);
+}
+.topbar {
+  background: var(--topbar-bg);
+  -webkit-backdrop-filter: saturate(150%) blur(16px);
+  backdrop-filter: saturate(150%) blur(16px);
+}
+.card, .company-card, .info-box, .map-card, .modal, .dialog, #ai-chat-panel, .ai-chat-panel, .user-chip {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card, .company-card, .info-box, .map-card, .modal, .dialog, #ai-chat-panel, .ai-chat-panel {
+  border-color: color-mix(in srgb, var(--border) 82%, transparent);
+}
+.page-head h1, .section-title { letter-spacing: -.025em; }
+.btn, .icon-btn, .nav a, .card, .company-card, .info-box {
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .btn:not(:disabled):hover { transform: translateY(-1px); }
+  .card:hover, .company-card:hover, .info-box:hover {
+    box-shadow: 0 16px 38px rgba(0,0,0,.13), 0 3px 10px rgba(16,35,26,.07);
+  }
+}
+:focus-visible { outline: 3px solid #0f7a4f; outline-offset: 3px; }
+#app > .page, .page-wide { animation: page-enter .28s ease-out both; }
+@keyframes page-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+.high-contrast body, [data-theme="dark"] body { background: var(--bg); }
+.high-contrast .card, .high-contrast .company-card, .high-contrast .info-box, .high-contrast .map-card {
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+}
+@media (max-width: 640px) {
+  .card, .company-card, .info-box { border-radius: 14px; }
+}

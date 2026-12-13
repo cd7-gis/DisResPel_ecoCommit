@@ -20,7 +20,7 @@ Asistente para que hogares y familias de Bogotá, Soacha y Chía dispongan corre
 
 **Beneficio.** En menos de un minuto la persona sabe cómo preparar su residuo, dónde llevarlo y cuánta agua y CO₂ evita al hacerlo.
 
-**Solución.** Una SPA donde la persona elige su ciudad y entre 6 tipos de residuo: aceite de cocina, pilas, medicamentos, bombillas, químicos y pinturas. La app muestra una guía de preparación y los puntos de recepción en un mapa Leaflet con imágenes Esri. Con el botón «Ya lo llevé» se registra la entrega, y el panel «Mi impacto» acumula el agua y el CO₂ evitados. Funciona en modo invitado, en español e inglés y con opciones de accesibilidad. Además, la app cuenta con un Asistente de IA flotante (RAG/LLM) que permite a los usuarios hacer consultas abiertas en tiempo real sobre casos atípicos, mejorando la accesibilidad de la información. Además, integra la sección «Aprende y Actúa» en una sola vista con el código de colores, tipos de residuos, normativa y seis Eco Tips ilustrados con fotografías de agua, canecas, pilas, medicamentos, bombillas y pinturas. El mapa incorpora un contorno GeoJSON esquemático de cobertura regional y códigos únicos por punto.
+**Solución.** Una SPA donde la persona elige su ciudad y entre 6 tipos de residuo: aceite de cocina, pilas, medicamentos, bombillas, químicos y pinturas. La app muestra una guía de preparación y los puntos de recepción en un mapa Leaflet con imágenes Esri. Con el botón «Ya lo llevé» se registra la entrega, y el panel «Mi impacto» acumula el agua y el CO₂ evitados. Funciona en modo invitado, en español e inglés y con opciones de accesibilidad. Además, la app cuenta con un Asistente de IA flotante (RAG/LLM) que permite a los usuarios hacer consultas abiertas en tiempo real sobre casos atípicos, mejorando la accesibilidad de la información. Además, integra la sección «EcoTips» en una sola vista con el código de colores, tipos de residuos, normativa y seis EcoTips ilustrados con fotografías de agua, canecas, pilas, medicamentos, bombillas y pinturas. El mapa incorpora un contorno GeoJSON esquemático de cobertura regional y códigos únicos por punto.
 
 ### Contexto ampliado: el problema y la oportunidad
 
@@ -36,7 +36,7 @@ La mayoría de las familias no sabe cómo preparar estos residuos y, ante la fal
 
 **El beneficio para el ciudadano.** Para las familias, la app reduce la fricción a cero. Saben exactamente qué hacer con su residuo, dónde llevarlo en su localidad o municipio y en qué horario. Además, al acumular su «Impacto ambiental» en la app, el ciudadano empodera su acción individual y comprueba, con estimaciones con fuente citada (litros de agua protegidos, kg de CO₂ evitados), que su esfuerzo en casa ayuda directamente a los ecosistemas de la región.
 
-**Uso de IA y MCP:** Utilizamos Think4Ever como plataforma central y conectamos OpenAI Codex vía MCP. Para garantizar la seguridad del usuario, implementamos un enfoque híbrido (RAG + API de OpenAI): las reglas deterministas y la recuperación léxica desde `knowledge_base.json` ofrecen respuestas locales; cuando no hay una coincidencia suficiente, el asistente puede usar la API de OpenAI con esa base de conocimiento como contexto y un System Prompt que limita el tema y evita inventar información. El uso generativo requiere configurar `OPENAI_API_KEY` en el entorno del servidor; la clave nunca se expone en el frontend.
+**Uso de IA y MCP:** Utilizamos Think4Ever como plataforma central y conectamos OpenAI Codex vía MCP. Para garantizar la seguridad del usuario, implementamos un enfoque híbrido (RAG + API de Google Gemini): las reglas deterministas y la recuperación léxica desde `knowledge_base.json` ofrecen respuestas locales; cuando no hay una coincidencia suficiente, el asistente puede usar la API de Google Gemini con esa base de conocimiento como contexto y un System Prompt que limita el tema y evita inventar información. El uso generativo requiere configurar `GEMINI_API_KEY` en el entorno del servidor; la clave nunca se expone en el frontend.
 
 ### Cómo se construyó el prompt
 
@@ -138,8 +138,8 @@ La app se desarrolló con Codex, que ayudó a redactar el prompt, y se ejecutó 
 | PORT | Puerto HTTP |
 | JWT_SECRET | Clave para firmar las sesiones |
 | AI_PROVIDER | `openai` (predeterminado) o `gemini` |
-| AI_MODEL | Identificador del modelo; predeterminado `gpt-4o-mini` para OpenAI |
-| OPENAI_API_KEY | Clave privada para OpenAI; secreto del servicio T4E |
+| AI_MODEL | Identificador del modelo; predeterminado `gpt-4o-mini` para Google Gemini |
+| OPENAI_API_KEY | Clave privada para Google Gemini; secreto del servicio T4E |
 | GEMINI_API_KEY | Clave privada para Gemini si se selecciona ese proveedor |
 
 Las credenciales son opcionales para que el servidor arranque; sin la clave correspondiente, el endpoint responde con un mensaje de configuración pendiente. En T4E guarda las claves como secretos del servicio. Nunca incluyas claves reales en `.env.example`, el frontend ni GitHub.

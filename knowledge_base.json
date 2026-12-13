@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "updated_at": "2026-12-13",
-  "title": "Guía ambiental y de gestión de residuos",
+  "title": "EcoTips · Guía ambiental y de gestión de residuos",
   "notice": "Material educativo. La clasificación y las obligaciones concretas pueden depender del tipo de generador, municipio y norma vigente. Consulta siempre la autoridad competente y el mapa oficial antes de entregar o transportar un residuo.",
   "color_code": [
     {
@@ -326,6 +326,37 @@
       "source_ids": [
         "decreto-1076"
       ]
+    },
+    {
+      "id": "bombillas",
+      "category": "DisResPel",
+      "title": "Bombillas y tubos",
+      "keywords": [
+        "bombilla",
+        "bombillas",
+        "tubo fluorescente",
+        "luminaria"
+      ],
+      "answer": "Guarda las bombillas sin romper, preferiblemente en su empaque o protegidas. Entrégalas en un programa posconsumo que reciba ese tipo de lámpara y confirma el punto antes de desplazarte.",
+      "source_ids": [
+        "decreto-1076"
+      ]
+    },
+    {
+      "id": "quimicos-pinturas",
+      "category": "DisResPel",
+      "title": "Pinturas y químicos",
+      "keywords": [
+        "pintura",
+        "pinturas",
+        "quimico",
+        "quimicos",
+        "solvente"
+      ],
+      "answer": "Conserva cada producto en su envase original cerrado y legible. No mezcles productos ni los viertas al desagüe; revisa la etiqueta y consulta una ruta autorizada para ese residuo.",
+      "source_ids": [
+        "decreto-1076"
+      ]
     }
   ],
   "sources": [
@@ -378,6 +409,61 @@
       "id": "resolucion-1257",
       "title": "Resolución 1257 de 2021 — modifica la Resolución 472, Ministerio de Ambiente",
       "url": "https://www.minambiente.gov.co/documento-normativa/resolucion-1257-de-2021/"
+    },
+    {
+      "id": "cvc-aceite",
+      "title": "CVC — impacto del aceite usado",
+      "url": "https://cvc.gov.co/boletin-prensa-140-2024"
+    }
+  ],
+  "ecotips": [
+    {
+      "id": "aceite-agua",
+      "title": "El aceite usado y el agua",
+      "text": "Deja enfriar el aceite, guárdalo en una botella cerrada y llévalo a un punto autorizado. La CVC estima que un litro puede afectar hasta cerca de 1.000 litros de agua.",
+      "source_ids": [
+        "cvc-aceite"
+      ]
+    },
+    {
+      "id": "codigo-colores",
+      "title": "Separa con el código correcto",
+      "text": "Blanco: aprovechables limpios y secos. Verde: orgánicos aprovechables. Negro: no aprovechables. Los residuos peligrosos siguen una ruta diferenciada.",
+      "source_ids": [
+        "resolucion-2184"
+      ]
+    },
+    {
+      "id": "pilas",
+      "title": "Entrega las pilas sin riesgo",
+      "text": "Guárdalas secas, evita golpes o perforaciones y aísla con cinta no conductora los terminales expuestos de baterías de litio. No las mezcles con residuos ordinarios.",
+      "source_ids": [
+        "decreto-1076"
+      ]
+    },
+    {
+      "id": "medicamentos",
+      "title": "Medicamentos: nunca al inodoro",
+      "text": "No viertas medicamentos en el lavamanos ni el sanitario. Consérvalos separados y consulta un punto posconsumo antes de desplazarte.",
+      "source_ids": [
+        "decreto-1076"
+      ]
+    },
+    {
+      "id": "bombillas",
+      "title": "Protege las bombillas",
+      "text": "Guárdalas sin romper, en su caja o protegidas para transportarlas. Entrégalas por una ruta posconsumo adecuada.",
+      "source_ids": [
+        "decreto-1076"
+      ]
+    },
+    {
+      "id": "quimicos-pinturas",
+      "title": "No mezcles pinturas ni químicos",
+      "text": "Mantén cada producto en su envase original, cerrado y rotulado. No los combines ni los viertas al desagüe; consulta la guía antes de moverlos.",
+      "source_ids": [
+        "decreto-1076"
+      ]
     }
   ]
 }

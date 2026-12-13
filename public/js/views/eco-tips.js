@@ -47,7 +47,7 @@ window.EcoTips = (function () {
   function renderSection() {
     const en = I18n.getLang() === 'en';
     const esc = UI.esc;
-    const title = en ? 'Eco tips for everyday action' : 'Eco Tips para el día a día';
+    const title = en ? 'Everyday eco tips' : 'Consejos para el día a día';
     const cardsHtml = cards.map((card) => {
       const content = en ? card.en : card.es;
       const source = content[3]

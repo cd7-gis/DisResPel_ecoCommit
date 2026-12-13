@@ -2,10 +2,10 @@ window.I18n = (function () {
   const dict = {
     es: {
       app: { title: 'DisResPel' },
-      titles: { inicio: 'Inicio', residuos: 'Residuos', resultados: 'Resultados', confirmacion: 'Confirmación', impacto: 'Mi impacto', guia: 'Aprende y Actúa', ecoTips: 'Eco Tips', 'eco-tips': 'Aprende y Actúa' },
+      titles: { inicio: 'Inicio', residuos: 'Residuos', resultados: 'Resultados', confirmacion: 'Confirmación', impacto: 'Mi impacto', guia: 'EcoTips', ecoTips: 'EcoTips', 'eco-tips': 'EcoTips' },
       common: { back: 'Volver', or: 'o', loading: 'Cargando…', close: 'Cerrar' },
-      nav: { residuos: 'Residuos', resultados: 'Resultados', confirmacion: 'Confirmación', impacto: 'Mi impacto', guide: 'Aprende y Actúa' },
-      guide: { title: 'Aprende y Actúa', subtitle: 'Guías, imágenes y acciones prácticas para separar residuos y cuidar los ecosistemas.', loading: 'Cargando la guía…', colors: 'Código nacional de colores', types: 'Tipos de residuos', laws: 'Normativa ambiental en Colombia', practical: 'En la práctica:', sources: 'Fuentes oficiales', officialSources: 'Normas y guías oficiales', sourceHint: 'Consulta los textos y orientaciones publicados por las autoridades competentes.', goToApp: 'Volver a DisResPel', notice: 'Usa una ruta diferenciada para residuos peligrosos y verifica las instrucciones de tu municipio.', error: 'No pudimos cargar la guía ambiental. Intenta de nuevo.' },
+      nav: { residuos: 'Residuos', resultados: 'Resultados', confirmacion: 'Confirmación', impacto: 'Mi impacto', guide: 'EcoTips' },
+      guide: { title: 'EcoTips', subtitle: 'Guías, imágenes y acciones prácticas para separar residuos y cuidar los ecosistemas.', loading: 'Cargando la guía…', colors: 'Código nacional de colores', types: 'Tipos de residuos', laws: 'Normativa ambiental en Colombia', practical: 'En la práctica:', sources: 'Fuentes oficiales', officialSources: 'Normas y guías oficiales', sourceHint: 'Consulta los textos y orientaciones publicados por las autoridades competentes.', goToApp: 'Volver a DisResPel', notice: 'Usa una ruta diferenciada para residuos peligrosos y verifica las instrucciones de tu municipio.', error: 'No pudimos cargar la guía ambiental. Intenta de nuevo.' },
       steps: { residuos: 'Residuos', resultados: 'Resultados', confirmacion: 'Confirmación' },
       flow: {
         emptyTitle: 'Primero elige tus residuos',
@@ -172,7 +172,7 @@ window.I18n = (function () {
     },
     en: {
       app: { title: 'DisResPel' },
-      titles: { inicio: 'Home', residuos: 'Waste', resultados: 'Results', confirmacion: 'Confirmation', impacto: 'My impact', guia: 'Learn & Act', ecoTips: 'Eco Tips', 'eco-tips': 'Learn & Act' },
+      titles: { inicio: 'Home', residuos: 'Waste', resultados: 'Results', confirmacion: 'Confirmation', impacto: 'My impact', guia: 'Learn & Act', ecoTips: 'EcoTips', 'eco-tips': 'Learn & Act' },
       common: { back: 'Back', or: 'or', loading: 'Loading…', close: 'Close' },
       nav: { residuos: 'Waste', resultados: 'Results', confirmacion: 'Confirmation', impacto: 'My impact', guide: 'Learn & Act' },
       guide: { title: 'Learn & Act', subtitle: 'Guides, photos and practical actions for sorting waste and protecting local ecosystems.', loading: 'Loading the guide…', colors: 'National waste color code', types: 'Waste types', laws: 'Environmental rules in Colombia', practical: 'What you can do:', sources: 'Official sources', officialSources: 'Official rules and guides', sourceHint: 'Consult the texts and guidance published by the competent authorities.', goToApp: 'Back to DisResPel', notice: 'Use a separate route for hazardous waste and verify your municipality’s instructions.', error: 'We could not load the environmental guide. Please try again.' },
