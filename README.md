@@ -63,11 +63,11 @@ DisResPel ayuda a convertir la duda «¿qué hago con este residuo?» en una sec
 
 Muchas familias no encuentran en un solo lugar cómo reconocer y preparar estos residuos, ni qué programa posconsumo o gestor puede recibirlos. Una orientación clara puede ayudar a reducir entregas incorrectas y a evitar que materiales que requieren un manejo especial terminen en rutas no adecuadas. El reto que aborda la app es cerrar esa brecha de información, sin sustituir la verificación de los canales autorizados.
 
-**La oportunidad: un ecosistema para empresas y empleos verdes.** DisResPel no es solo una guía ciudadana: su visión es ser un **directorio vivo y conector entre la ciudadanía y el sector empresarial**. En este prototipo los puntos de recepción son datos ficticios; en una versión real los publicarían gestores verificados.
+**Oportunidad de evolución.** La visión de DisResPel es conectar a la ciudadanía con gestores autorizados y programas posconsumo, con información vigente y verificable. Esa integración aún no está implementada: los puntos que muestra este prototipo son demostrativos y no validan empresas, horarios, recepción ni trazabilidad.
 
-1. **Visibilidad para gestores de residuos.** Muchas empresas, fundaciones y emprendimientos locales dedicados al acopio y tratamiento de residuos peligrosos operan en el anonimato. La app les ofrece una vitrina digital para mostrar sus servicios, horarios y puntos de recolección a miles de ciudadanos que buscan exactamente lo que ellos ofrecen.
-2. **Impulso al empleo verde.** Al facilitar que los hogares lleven correctamente estos materiales, aumenta el volumen de residuos recuperables. Esto dinamiza la cadena de valor de la economía circular y fomenta la creación de empleos técnicos en plantas de tratamiento y logística.
-3. **Trazabilidad y confianza.** Las personas dejan de regalar sus residuos a terceros no autorizados y conectan con empresas formales, mientras estas obtienen un flujo constante de materiales limpios y correctamente preparados.
+1. **Directorio verificado.** Una siguiente versión podría permitir a gestores autorizados publicar y mantener sus servicios, horarios y materiales recibidos, sujeto a validación y actualización por las entidades competentes.
+2. **Economía circular y empleo verde.** Con datos confiables y rutas de entrega verificadas, la herramienta podría ayudar a conectar materiales recuperables con los actores que los aprovechan.
+3. **Seguimiento transparente.** Una futura validación con comprobantes o confirmación del receptor permitiría distinguir las declaraciones personales actuales de las entregas efectivamente recibidas.
 
 **El beneficio para el ciudadano.** La app organiza recomendaciones, consulta cartográfica y registro personal en una experiencia guiada. Puede ayudar a identificar qué confirmar antes de desplazarse y permite visualizar estimaciones asociadas a los registros. Estas cifras orientan y motivan, pero no prueban un efecto ambiental medido.
 
@@ -176,8 +176,8 @@ La app se desarrolló con Codex, que ayudó a redactar el prompt, y se ejecutó 
 | PORT | Puerto HTTP |
 | JWT_SECRET | Clave para firmar las sesiones |
 | AI_PROVIDER | `openai` (predeterminado) o `gemini` |
-| AI_MODEL | Identificador del modelo; predeterminado `gpt-4o-mini` para Google Gemini |
-| OPENAI_API_KEY | Clave privada para Google Gemini; secreto del servicio T4E |
+| AI_MODEL | Identificador del modelo para el proveedor elegido (`openai` o `gemini`) |
+| OPENAI_API_KEY | Clave privada de OpenAI; secreto del servicio T4E |
 | GEMINI_API_KEY | Clave privada para Gemini si se selecciona ese proveedor |
 
 Las credenciales son opcionales para que el servidor arranque; sin la clave correspondiente, el endpoint responde con un mensaje de configuración pendiente. En T4E guarda las claves como secretos del servicio. Nunca incluyas claves reales en `.env.example`, el frontend ni GitHub.
@@ -314,7 +314,7 @@ El chat flotante usa POST api/ai-chat; valida preguntas de hasta 500 caracteres 
 
 knowledge_base.json contiene respuestas curadas, separación por colores, categorías de residuos y referencias normativas oficiales. ai_service.js aplica recuperación léxica por palabras clave: si encuentra una respuesta de alta relevancia, devuelve la guía revisada directamente; si no, el backend envía el contexto de la base local junto con la recuperación adicional de MySQL al proveedor LLM. Es un RAG léxico, no un sistema de embeddings ni entrenamiento del modelo.
 
-La sección Guía Ambiental presenta el mismo contenido y enlaza a las fuentes oficiales. Los puntos de recepción del catálogo son datos ficticios del prototipo: el asistente no debe recomendar desplazarse a ellos. El servicio responde de manera amable cuando falta una clave de proveedor. El rate limiter usa memoria y protege una instancia Node; para varias réplicas debe reemplazarse por un almacén compartido.
+EcoTips presenta el material educativo y enlaces de consulta. Los puntos de recepción del catálogo son datos ficticios del prototipo: el asistente no debe recomendar desplazarse a ellos. El servicio responde de manera amable cuando falta una clave de proveedor. El rate limiter usa memoria y protege una instancia Node; para varias réplicas debe reemplazarse por un almacén compartido.
 
 ## API
 
