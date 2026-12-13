@@ -172,10 +172,10 @@ window.I18n = (function () {
     },
     en: {
       app: { title: 'DisResPel' },
-      titles: { inicio: 'Home', residuos: 'Waste', resultados: 'Results', confirmacion: 'Confirmation', impacto: 'My impact', guia: 'Learn & Act', ecoTips: 'EcoTips', 'eco-tips': 'Learn & Act' },
+      titles: { inicio: 'Home', residuos: 'Waste', resultados: 'Results', confirmacion: 'Confirmation', impacto: 'My impact', guia: 'EcoTips', ecoTips: 'EcoTips', 'eco-tips': 'EcoTips' },
       common: { back: 'Back', or: 'or', loading: 'Loading…', close: 'Close' },
-      nav: { residuos: 'Waste', resultados: 'Results', confirmacion: 'Confirmation', impacto: 'My impact', guide: 'Learn & Act' },
-      guide: { title: 'Learn & Act', subtitle: 'Guides, photos and practical actions for sorting waste and protecting local ecosystems.', loading: 'Loading the guide…', colors: 'National waste color code', types: 'Waste types', laws: 'Environmental rules in Colombia', practical: 'What you can do:', sources: 'Official sources', officialSources: 'Official rules and guides', sourceHint: 'Consult the texts and guidance published by the competent authorities.', goToApp: 'Back to DisResPel', notice: 'Use a separate route for hazardous waste and verify your municipality’s instructions.', error: 'We could not load the environmental guide. Please try again.' },
+      nav: { residuos: 'Waste', resultados: 'Results', confirmacion: 'Confirmation', impacto: 'My impact', guide: 'EcoTips' },
+      guide: { title: 'EcoTips', subtitle: 'Guides, photos and practical actions for sorting waste and protecting local ecosystems.', loading: 'Loading the guide…', colors: 'National waste color code', types: 'Waste types', laws: 'Environmental rules in Colombia', practical: 'What you can do:', sources: 'Official sources', officialSources: 'Official rules and guides', sourceHint: 'Consult the texts and guidance published by the competent authorities.', goToApp: 'Back to DisResPel', notice: 'Use a separate route for hazardous waste and verify your municipality’s instructions.', error: 'We could not load the environmental guide. Please try again.' },
       steps: { residuos: 'Waste', resultados: 'Results', confirmacion: 'Confirmation' },
       flow: {
         emptyTitle: 'Choose your waste first',

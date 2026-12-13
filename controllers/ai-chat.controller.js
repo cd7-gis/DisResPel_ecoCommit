@@ -51,6 +51,8 @@ async function chat(req, res) {
     ? Boolean(process.env.GEMINI_API_KEY)
     : Boolean(process.env.OPENAI_API_KEY);
   if (!keyExists) {
+    const curatedAnswer = aiService.findAnswer(message);
+    if (curatedAnswer) return res.json({ reply: curatedAnswer.answer });
     return res.status(503).json({ error: PROVIDER_ERROR });
   }
 

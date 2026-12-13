@@ -9,7 +9,9 @@ function selectedProvider() {
 }
 
 function getModel() {
-  return process.env.AI_MODEL || process.env.OPENAI_MODEL || 'gpt-4o-mini';
+  if (process.env.AI_MODEL) return process.env.AI_MODEL;
+  const provider = String(process.env.AI_PROVIDER || 'gemini').trim().toLowerCase();
+  return provider === 'gemini' ? 'gemini-3.5-flash-lite' : (process.env.OPENAI_MODEL || 'gpt-4o-mini');
 }
 
 function isConfigured(providerName) {

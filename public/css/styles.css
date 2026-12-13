@@ -1223,3 +1223,23 @@ body {
 @media (max-width: 640px) {
   .card, .company-card, .info-box { border-radius: 14px; }
 }
+
+
+/* Superficies traslúcidas con tinte adaptable a los temas claro y oscuro. */
+.card, .company-card, .map-card, #ai-chat-panel, dialog, .a11y-transcript-dialog {
+  background-color: color-mix(in srgb, var(--surface) 91%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(132%);
+  backdrop-filter: blur(14px) saturate(132%);
+}
+.info-box {
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  backdrop-filter: blur(10px) saturate(125%);
+}
+.info-box.box-prep { background-color: color-mix(in srgb, var(--prep-soft) 88%, transparent); }
+.info-box.box-impact { background-color: color-mix(in srgb, var(--impact-soft) 88%, transparent); }
+dialog, .a11y-transcript-dialog { border: 1px solid var(--border); color: var(--text); }
+.high-contrast .card, .high-contrast .company-card, .high-contrast .map-card, .high-contrast #ai-chat-panel, .high-contrast dialog {
+  background-color: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
