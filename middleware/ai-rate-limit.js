@@ -1,5 +1,6 @@
 const WINDOW_MS = 60 * 1000;
 const MAX_REQUESTS = 10;
+const MAX_CLIENTS = 10000;
 const buckets = new Map();
 
 function pruneExpired(now) {
@@ -17,7 +18,12 @@ function aiRateLimit(req, res, next) {
   let bucket = buckets.get(ip);
 
   if (!bucket || bucket.resetAt <= now) {
-    if (buckets.size >= 10000) pruneExpired(now);
+    if (buckets.size >= MAX_CLIENTS) {
+      pruneExpired(now);
+      if (buckets.size >= MAX_CLIENTS) {
+        return res.status(503).json({ error: 'El asistente no está disponible temporalmente. Inténtalo de nuevo en un momento.' });
+      }
+    }
     bucket = { count: 0, resetAt: now + WINDOW_MS };
     buckets.set(ip, bucket);
   }
