@@ -18,7 +18,7 @@ Asistente para que hogares y familias de Bogotá, Soacha y Chía dispongan corre
 
 **Beneficio.** En menos de un minuto la persona sabe cómo preparar su residuo, dónde llevarlo y cuánta agua y CO₂ evita al hacerlo.
 
-**Solución.** Una SPA donde la persona elige su ciudad y entre 6 tipos de residuo: aceite de cocina, pilas, medicamentos, bombillas, químicos y pinturas. La app muestra una guía de preparación y los puntos de recepción en un mapa Leaflet con imágenes Esri. Con el botón «Ya lo llevé» se registra la entrega, y el panel «Mi impacto» acumula el agua y el CO₂ evitados. Funciona en modo invitado, en español e inglés y con opciones de accesibilidad.
+**Solución.** Una SPA donde la persona elige su ciudad y entre 6 tipos de residuo: aceite de cocina, pilas, medicamentos, bombillas, químicos y pinturas. La app muestra una guía de preparación y los puntos de recepción en un mapa Leaflet con imágenes Esri. Con el botón «Ya lo llevé» se registra la entrega, y el panel «Mi impacto» acumula el agua y el CO₂ evitados. Funciona en modo invitado, en español e inglés y con opciones de accesibilidad. Además, la app cuenta con un Asistente de IA flotante que permite a los usuarios hacer consultas abiertas en tiempo real.
 
 ### Contexto ampliado: el problema y la oportunidad
 
@@ -34,10 +34,7 @@ La mayoría de las familias no sabe cómo preparar estos residuos y, ante la fal
 
 **El beneficio para el ciudadano.** Para las familias, la app reduce la fricción a cero. Saben exactamente qué hacer con su residuo, dónde llevarlo en su localidad o municipio y en qué horario. Además, al acumular su «Impacto ambiental» en la app, el ciudadano empodera su acción individual y comprueba, con estimaciones con fuente citada (litros de agua protegidos, kg de CO₂ evitados), que su esfuerzo en casa ayuda directamente a los ecosistemas de la región.
 
-**Uso de IA.**
-
-- **Uso de IA y MCP:** Utilizamos **Think4Ever** como plataforma central y conectamos **OpenAI Codex** vía MCP para la generación y mejora del código backend (Node.js/Express/MySQL) y frontend. Para garantizar la seguridad del usuario.
- Implementamos un enfoque híbrido: la preparación de residuos peligrosos (químicos, medicamentos) se basa en reglas deterministas y fuentes oficiales para evitar alucinaciones del LLM, mientras que la IA (Codex) actuó como copiloto técnico para estructurar la lógica de impacto ambiental. El equipo revisó y validó todo el código generado.
+**Uso de IA y MCP:** Utilizamos Think4Ever como plataforma central y conectamos OpenAI Codex vía MCP para la generación y mejora del código backend (Node.js/Express/MySQL) y frontend. Para garantizar la seguridad del usuario, implementamos un enfoque híbrido: la preparación de residuos peligrosos se basa en reglas deterministas y fuentes oficiales para evitar alucinaciones, complementado con un **Asistente de IA en tiempo de ejecución (integrado vía API)** que resuelve dudas en lenguaje natural sobre casos atípicos. El equipo revisó y validó todo el código generado.
 
 ### Cómo se construyó el prompt
 
