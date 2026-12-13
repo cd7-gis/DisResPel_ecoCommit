@@ -1,5 +1,5 @@
-nde se uso # DisRespel Bogotá Región
-
+ # DisRespel - Bogotá 🌿
+ 
 Asistente para que hogares y familias de Bogotá, Soacha y Chía dispongan correctamente sus residuos peligrosos y midan su impacto ambiental.
 
 > Prototipo de hackatón. No es un canal oficial de la Alcaldía de Bogotá ni de ninguna entidad pública. Verifica la información en la fuente oficial.
